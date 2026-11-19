@@ -344,9 +344,9 @@ const issues = [
       title: ui.coverTitle,
       deck: ui.coverDeck,
       lines: [
-        { big: "2000", text: { tr: "gecelik denge simülasyonu", en: "nights of balance simulation" }, href: "#kralin-sozu-yapim" },
-        { big: "10", text: { tr: "son, 3 gece, 17 ziyaretçi", en: "endings, 3 nights, 17 visitors" }, href: "#kralin-sozu-oyun" },
-        { big: { tr: "1,6 ms", en: "1.6 ms" }, text: { tr: "kare süresi, RTX 4060'ta", en: "per frame on an RTX 4060" }, href: "#kralin-sozu-yapim" },
+        { big: "2000", text: { tr: "gecelik denge simülasyonu", en: "nights of balance simulation" }, href: "#kralin-sozu-ici" },
+        { big: "10", text: { tr: "son, 3 gece, 17 ziyaretçi", en: "endings, 3 nights, 17 visitors" }, href: "#kralin-sozu-ici" },
+        { big: { tr: "1,6 ms", en: "1.6 ms" }, text: { tr: "kare süresi, RTX 4060'ta", en: "per frame on an RTX 4060" }, href: "#kralin-sozu-ici" },
       ],
       sticker: { top: { tr: "Ücretsiz", en: "Free" }, main: { tr: "itch.io'da oyna", en: "Play on itch.io" }, href: links.kralinItch },
     },
@@ -387,7 +387,7 @@ const issues = [
       title: { tr: "MyEverythingList", en: "MyEverythingList" },
       deck: { tr: "Tek başına geliştirilip 19 dilde yayına alınan, reklamsız bir medya takip platformu.", en: "An ad-free media tracker, built by one person and live in 19 languages." },
       lines: [
-        { big: { tr: "58 bin", en: "58k" }, text: { tr: "satır TypeScript", en: "lines of TypeScript" }, href: "#myeverythinglist-yapim" },
+        { big: { tr: "58 bin", en: "58k" }, text: { tr: "satır TypeScript", en: "lines of TypeScript" }, href: "#myeverythinglist-2" },
         { big: "614", text: { tr: "testli yapay zekâ motoru: RaiPy", en: "tests behind an AI engine: RaiPy" }, href: "#raipy" },
       ],
       sticker: { top: { tr: "Açık kaynak", en: "Open source" }, main: { tr: "NeRoBoT içeride", en: "NeRoBoT inside" }, href: "#nerobot" },
@@ -414,41 +414,34 @@ const issues = [
   },
 ];
 
-// Ben sayısı: iş deneyimi (CV'deki maddeler). link: başka sayıdaki ilgili sayfa
+// Ben sayısı: iş deneyimi (CV'den, sayfada tek bakışta okunacak kadar kısa). link: başka sayıdaki ilgili sayfa
 const work = [
   {
     title: { tr: "Yazılım ve otomasyon danışmanı", en: "Software & automation consultant" }, org: { tr: "Petra Cafe, Çanakkale · serbest", en: "Petra Cafe, Çanakkale · freelance" }, date: "2026",
-    meta: { tr: "Go, Windows servisleri, Akınsoft Wolvox Restoran, Electron, React, SQLite", en: "Go, Windows services, Akınsoft Wolvox Restaurant, Electron, React, SQLite" },
+    meta: { tr: "Go, Windows servisleri, Akınsoft Wolvox, Electron, React, SQLite", en: "Go, Windows services, Akınsoft Wolvox, Electron, React, SQLite" },
     bullets: {
       tr: [
-        "Truva Teknoloji ile ortak bir arabirim geliştirdim: QR menüden ve garson uygulamasından gelen sipariş, iptal ve masa taşıma işlerini kasadaki Akınsoft Wolvox Restoran'a birkaç saniyede işliyor. Tek bir Windows servisi (Go, yaklaşık 3.600 satır), dışarıya yalnızca HTTPS ile bağlanıyor.",
-        "Aynı siparişin iki kez yazılmasını engelleyen bir iş kaydı kurdum. Mutfak ve bar fişleri otomatik basılıyor, ürün ve masa listeleri her gün eşitleniyor; servis kesintiden sonra kendiliğinden toparlanıyor.",
-        "Kafe için Kafe Finans adlı gelir-gider ve ciro uygulamasını geliştirdim. Menülendin QR menüsünden gelen siparişleri Akınsoft'a aktaran bir köprü de yazdım.",
+        "Truva Teknoloji ile QR menü ve garson uygulamasından gelen siparişleri birkaç saniyede kasadaki Akınsoft'a işleyen bir Windows servisi yazdım (Go, ~3.600 satır).",
+        "Aynı siparişin iki kez yazılmasını engelleyen bir iş kaydı kurdum; kafenin gelir-gider uygulaması Kafe Finans'ı geliştirdim.",
       ],
       en: [
-        "With Truva Teknoloji, I built an integration that writes orders, cancellations and table moves from the QR menu and waiter app into Akınsoft Wolvox Restaurant at the register within seconds. One Windows service (Go, about 3,600 lines) that connects out over HTTPS only.",
-        "I built a job log that stops any order from being written twice. Kitchen and bar tickets print automatically, product and table lists sync daily, and the service recovers by itself after an outage.",
-        "I built Kafe Finans, the cafe's income, expense and revenue app, and a bridge that moves orders from the Menülendin QR menu into Akınsoft.",
+        "With Truva Teknoloji, I wrote a Windows service that moves orders from the QR menu and waiter app into Akınsoft at the register within seconds (Go, ~3,600 lines).",
+        "I built a job log that stops any order being written twice, and the cafe's income and expense app, Kafe Finans.",
       ],
     },
-    numbers: [
-      { v: { tr: "~3.600", en: "~3,600" }, k: { tr: "satır Go, tek Windows servisi", en: "lines of Go, one Windows service" } },
-      { v: "2", k: { tr: "QR menü köprüsü: Truva ve Menülendin", en: "QR menu bridges: Truva and Menülendin" } },
-      { v: "240", k: { tr: "test, Kafe Finans", en: "tests, Kafe Finans" } },
-    ],
     link: { issue: "yazilim", id: "kafe-finans" },
   },
   {
     title: { tr: "Yazılım geliştirme stajyeri", en: "Software development intern" }, org: "Stoneograph", date: { tr: "Ağustos 2026", en: "Aug 2026" },
-    meta: { tr: "Python, FastAPI, SQLAlchemy, WebSocket, Shapely, Playwright", en: "Python, FastAPI, SQLAlchemy, WebSocket, Shapely, Playwright" },
+    meta: { tr: "Python, FastAPI, SQLAlchemy, WebSocket, Playwright", en: "Python, FastAPI, SQLAlchemy, WebSocket, Playwright" },
     bullets: {
       tr: [
-        "Emlak sektörü için Parsel'i geliştirdim: tapu doğrulamalı bir arsa pazaryeri ve açık artırma platformu. Yaklaşık 10 bin satır backend kodu ve 103 test.",
-        "TKGM üzerinden “Tapu Doğrulanmış” rozeti, eğime göre düzeltilmiş alan analizi, son saniye teklifinde süreyi uzatan canlı açık artırma ve seslendirmeli sanal drone videoları.",
+        "Tapu doğrulamalı arsa pazaryeri ve açık artırma platformu Parsel'in backend'ini yazdım: ~10 bin satır, 103 test.",
+        "TKGM ile tapu doğrulama, son saniye teklifinde süreyi uzatan canlı açık artırma ve seslendirmeli sanal drone videoları.",
       ],
       en: [
-        "I built Parsel for the real-estate sector: a land marketplace and auction platform with title-deed verification. About 10k lines of backend code and 103 tests.",
-        "A “title-verified” badge via TKGM, slope-corrected area analysis, live auctions that extend on last-second bids, and narrated virtual drone videos.",
+        "I wrote the backend of Parsel, a land marketplace and auction platform with title-deed checks: ~10k lines, 103 tests.",
+        "Title-deed checks via TKGM, live auctions that extend on last-second bids, and narrated virtual drone videos.",
       ],
     },
     link: { issue: "yazilim", id: "parsel" },
@@ -458,14 +451,12 @@ const work = [
     meta: { tr: "Velox (PC oyun), Lagopus (yazılım), Zerda (mobil oyun)", en: "Velox (PC games), Lagopus (software), Zerda (mobile games)" },
     bullets: {
       tr: [
-        "Oyun, yazılım ve tasarım üreten bağımsız ekibi kurdum, projelerin yazılım tarafını yürütüyorum. Yazılım dalının ana ürünü MyEverythingList'i tek başıma geliştirdim.",
-        "Ekibin oyunlarının kodunu yazdım: ColorLand (1 haftada, ilk 3D projem), ÜçKKeNİci (2 günde) ve Ağaçlaştırılmış Elma (2 ay). LAST DAWN'da yazılım ve pazarlamadan sorumluyum.",
-        "Tanıtım sitesini framework kullanmadan yaptım: PWA, TR/EN, WCAG AA kontrast ve JSON-LD ile SEO.",
+        "Oyun, yazılım ve tasarım üreten bağımsız ekibi kurdum; ana ürünü MyEverythingList'i tek başıma geliştirdim.",
+        "Ekibin oyunlarının kodunu yazdım (ColorLand, ÜçKKeNİci, Ağaçlaştırılmış Elma); LAST DAWN'da yazılım ve pazarlamadan sorumluyum.",
       ],
       en: [
-        "I founded an independent team making games, software and design, and lead the software side of its projects. I built the software branch's main product, MyEverythingList, on my own.",
-        "I wrote the code for the team's games: ColorLand (in one week, my first 3D project), ÜçKKeNİci (in two days) and Ağaçlaştırılmış Elma (two months). I handle software and marketing for LAST DAWN.",
-        "I built the studio site without a framework: a PWA in TR/EN with WCAG AA contrast and JSON-LD for SEO.",
+        "I founded an independent team making games, software and design, and built its main product, MyEverythingList, on my own.",
+        "I wrote the code for the team's games (ColorLand, ÜçKKeNİci, Ağaçlaştırılmış Elma) and handle software and marketing for LAST DAWN.",
       ],
     },
     link: { issue: "oyun", id: "last-dawn" },
@@ -483,23 +474,6 @@ const school = [
   quests[6], quests[7],
 ];
 
-// Oyun sayısı: kulüp ve jamler
-const community = {
-  title: { tr: "Topluluk: kulüp ve jamler", en: "Community: the club and jams" },
-  deck: { tr: "Oyunları tek başına değil, bir topluluğun içinde yapmak.", en: "Making games inside a community, not alone." },
-  entries: [
-    { big: "21", title: { tr: "Oyun Tasarımı Kulübü", en: "Game Design Club" }, role: { tr: "Kurucu yönetici ve sayman, ÇOMÜ", en: "Founding board member & treasurer, ÇOMÜ" },
-      text: { tr: "Kulübü kurdum, bütçesini yönetiyorum. Kulübün sitesi Oyun Vitrini, üyelerin jamlerde ve derslerde yaptığı 21 oyunu tanıtıyor: üye hesapları, puan tablosu, yönetim paneli ve iki ekranlı stant modu var.", en: "I founded the club and manage its budget. Its site, Oyun Vitrini, showcases 21 games members made at jams and in classes, with member accounts, a leaderboard, an admin panel and a two-screen booth mode." },
-      link: { issue: "yazilim", id: "oyun-vitrini" } },
-    { big: { tr: "48 sa", en: "48 h" }, title: { tr: "Troia Game Jam 2026", en: "Troia Game Jam 2026" }, role: { tr: "Görevli ve mentör, Mayıs 2026", en: "Staff & mentor, May 2026" },
-      text: { tr: "ÇOMÜ Yazılım Geliştirme Kulübü ile Oyun Programlama Bölümü'nün düzenlediği 48 saatlik jamde görev aldım ve katılımcılara mentörlük yaptım. Roll-up'ı ve sertifikaları tasarladım.", en: "I worked at the 48-hour jam run by the ÇOMÜ Software Development Club and the Game Programming department, mentored teams, and designed the roll-up banner and certificates." } },
-    { big: "GGJ", title: { tr: "Global Game Jam 2026", en: "Global Game Jam 2026" }, role: { tr: "Katılımcı, İstanbul @BUG", en: "Participant, Istanbul @BUG" },
-      text: { tr: "Let's Cook a Mask'i jam süresinde ekiple bitirdik.", en: "We finished Let's Cook a Mask as a team within the jam." }, link: { issue: "oyun", id: "lets-cook-a-mask" } },
-    { big: "4", title: { tr: "Yıldız Jam 2026", en: "Yıldız Jam 2026" }, role: { tr: "Unity geliştirici, Kozalak Çamları", en: "Unity developer, Kozalak Çamları" },
-      text: { tr: "4 kişilik ekiple The Rolling Pizz'i yaptık; oyunun programlamasını üstlendim.", en: "We made The Rolling Pizz as a team of four; I programmed the game." }, link: { issue: "oyun", id: "the-rolling-pizz" } },
-  ],
-};
-
 // Masa (giriş sayfası)
 const desk = {
   heading: { tr: "Salih Yazıtaş: masada üç sayı var, birini seç", en: "Salih Yazıtaş: three issues on the desk, pick one" },
@@ -516,4 +490,4 @@ const desk = {
   issueWord: { tr: "Sayı", en: "Issue" },
 };
 
-module.exports = { links, ui, meta, coverLines, quests, achievements, skills, languages, socials, issues, work, school, community, desk };
+module.exports = { links, ui, meta, coverLines, quests, achievements, skills, languages, socials, issues, work, school, desk };

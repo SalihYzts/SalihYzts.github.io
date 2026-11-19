@@ -53,7 +53,7 @@
     slots.forEach(function (el, i) { var p = L.spots[i]; el.style.cssText = "--x:" + p.x + "px;--y:" + p.y + "px;--r:" + p.r + "deg;--zb:" + (p.z || 0) + "px"; });
     // Kupa, kalem, not kâğıdı ve CV: [x, y, ölçek, açı]
     var props = app
-      ? { mug: [w * 0.3, -mh * 0.98, 0.5, 0], pencil: [w * 0.26, mh * 1.22, 0.45, -30], note: [w * 0.31, mh * 0.6, 0.48, 8], cv: [w * 0.3, -mh * 0.32, 0.5, 6] }
+      ? { mug: [w * 0.31, -mh * 1.0, 0.42, 0], pencil: [w * 0.26, mh * 1.22, 0.45, -30], note: [w * 0.31, mh * 0.6, 0.48, 8], cv: [w * 0.33, mh * 0.62, 0.48, 7] }
       : { mug: [gap * 1.12, -mh * 1.02, 0.85, 0], pencil: [gap * 0.35, mh * 0.86, 0.95, -8], note: [-gap * 1.02, -mh * 0.98, 0.9, -7], cv: [-gap * 1.6, -mh * 0.5, 0.82, -10] };
     Object.keys(props).forEach(function (k) {
       var el = document.querySelector('[data-prop="' + k + '"]'), v = props[k];
@@ -74,9 +74,11 @@
   }
 
   function run(from, to, dimFrom, dimTo, done) {
-    if (reduce || !camera.animate) { camera.style.transform = to; dim.style.opacity = dimTo; done(); return; }
-    var a = camera.animate([{ transform: from }, { transform: to }], { duration: DUR, easing: "cubic-bezier(.62,0,.18,1)", fill: "forwards" });
-    dim.animate([{ opacity: dimFrom }, { opacity: dimFrom, offset: dimTo ? 0.45 : 0.1 }, { opacity: dimTo }], { duration: DUR, easing: "ease-in-out", fill: "forwards" });
+    if (!camera.animate) { camera.style.transform = to; dim.style.opacity = dimTo; done(); return; }
+    // Hareket azaltma açıksa yakınlaşma kısa oynar (tamamen kapatılınca bazı bilgisayarlarda "animasyon yok" sanılıyordu)
+    var dur = reduce ? 560 : DUR;
+    var a = camera.animate([{ transform: from }, { transform: to }], { duration: dur, easing: "cubic-bezier(.62,0,.18,1)", fill: "forwards" });
+    dim.animate([{ opacity: dimFrom }, { opacity: dimFrom, offset: dimTo ? 0.45 : 0.1 }, { opacity: dimTo }], { duration: dur, easing: "ease-in-out", fill: "forwards" });
     a.onfinish = function () {
       camera.style.transform = to; dim.style.opacity = dimTo;
       dim.getAnimations().forEach(function (x) { x.cancel(); }); a.cancel();

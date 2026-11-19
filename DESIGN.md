@@ -2,10 +2,12 @@
 
 Site, Salih Yazıtaş'ın soyadını taşıyan bir derginin üç sayısıdır. Ziyaretçi bir portfolyoyu taramaz; masadan bir sayı alıp okur.
 
-- **Masa** (`/`, `/en/`): ahşap bir masada üç dergi, bir kupa, kalem, not kâğıdı ve basılı CV. Dergiye tıklanınca kamera yaklaşır; dergi okuyucudaki kapağın tam yerine oturunca o sayının sayfası açılır.
-- **Sayı 1 · Ben** (`/ben/`, `/en/about/`, 10 sayfa, sarı): editörden ve künye, iş dosyası (Petra Cafe, Stoneograph, Volpen), okul ve topluluk, rozetler, rehber, okur mektupları.
-- **Sayı 2 · Oyun** (`/oyun/`, `/en/games/`, 14 sayfa, kırmızı): Kralın Sözü dört sayfa (açılım, nasıl oynanır, yapım notları), tek sayfalık oyunlar, jam oyunları, kısa kısa, kulüp ve jamler.
-- **Sayı 3 · Yazılım** (`/yazilim/`, `/en/software/`, 14 sayfa, mavi): MyEverythingList üç sayfa (açılım, yapım notları), tek sayfalık projeler, Parsel staj dosyası, kafe işleri, kısa kısa.
+- **Masa** (`/`, `/en/`): ahşap bir masada üç dergi, tabağıyla bir fincan (üstten, düz), kalem, not kâğıdı ve basılı CV. Dergiye tıklanınca kamera yaklaşır; dergi okuyucudaki kapağın tam yerine oturunca o sayının sayfası açılır.
+- **Sayı 1 · Ben** (`/ben/`, `/en/about/`, 6 sayfa, sarı): editörden ve alet çantası, iş dosyası (Petra Cafe, Stoneograph, Volpen), okul, topluluk ve rozetler, okur mektupları; künye arka kapakta.
+- **Sayı 2 · Oyun** (`/oyun/`, `/en/games/`, 8 sayfa, kırmızı): Kralın Sözü üç sayfa (açılım ve "Oyunun içi"), ikişer oyunluk iki sayfa, kısa kısa.
+- **Sayı 3 · Yazılım** (`/yazilim/`, `/en/software/`, 8 sayfa, mavi): MyEverythingList açılımı, ikişer projelik üç sayfa (NeRoBoT ve RaiPy, Heren Agent ve Parsel, kafe işleri), kısa kısa.
+
+Kullanıcının isteği: sayfa az olsun, her şey net okunsun. İkili sayfada bir projenin en çok iki maddesi, kısa kısada yalnızca ilk cümlesi görünür; içindekiler sayfası yok (sayfa listesi alttaki çubukta).
 
 Bu yön 2000'lerin Türk oyun ve bilgisayar dergilerinin baskı geleneğinden gelir. Herhangi bir derginin logosu, adı ya da sayfası kopyalanmadı.
 
@@ -22,11 +24,11 @@ Site uzun bir sayfa değil, sayfalara bölünmüş bir sayıdır (`src/build.js`
   - Çevirirken sahne hafifçe geri çekilip yaklaşır (ölçek 0.955; uzak atlamada 0.9).
   - Kapak kapalı bir dergi gibi açılımın sağında, arka kapak solunda durur; sahne onları ekranın ortasına getirir ve çevirirken açılımın ortasına kayar.
   - Telefonda sayfa sol kenarından dönerek kalkar.
-  - Ok tuşları, sayfa çubuğu, trackpad'de yatay kaydırma ve telefonda yatay kaydırma sayfa çevirir.
+  - Ok tuşları (sağ/sol ve aşağı/yukarı), Boşluk, sayfa çubuğu, fare tekerleği ve trackpad (aşağı/yukarı ya da yatay) sayfa çevirir; telefonda yatay kaydırma, sayfanın sonundayken yukarı kaydırma da çevirir. Sayfa kendi içinde kayıyorsa önce kayar, sonuna gelince çevrilir; bir kaydırma hareketi en çok bir sayfa çevirir.
   - Çevirme kesilebilir: sürerken gelen yeni istek beklemez, süren yaprak yerine oturur ve yenisi çevrilir. Basılı tutulan ok tuşu animasyonsuz geçer.
   - Çevirmeden önce hedef sayfanın görselleri çözülür (en çok 250 ms beklenir); yakındaki ±2 sayfanın görselleri önceden yüklenir.
   - Bağlantıyla açılan sayfada odak sayfanın ilk başlığına gider.
-  - `prefers-reduced-motion` iken çevirme yerine 180 ms'lik bir geçiş olur.
+  - `prefers-reduced-motion` iken (Windows'ta "Animasyon efektleri" kapalı) çevirme ve masa yakınlaşması kısa hâliyle oynar (0.42–0.56 sn, sahne kıpırdamaz); yalnızca süs animasyonları kapanır. Önceden bütün hareket kapanıyordu ve bazı bilgisayarlarda "animasyon çalışmıyor" sanıldı.
 - **Sayfalama kuralları** (her sayı ayrı; projeler `data/projects.json`'daki sıraya göre dizilir):
   - Kapak s. 1, içindekiler ile editörden s. 2–3. Arka kapak çift numaralıdır.
   - `featured` proje çift sayfadan başlayan iki sayfalık açılımdır; `pages` alanındaki ek sayfalar (nasıl oynanır, yapım notları) hemen ardından gelir.
@@ -39,7 +41,7 @@ Site uzun bir sayfa değil, sayfalara bölünmüş bir sayıdır (`src/build.js`
   - Her sayfanın bağlantısı vardır (`#s12` ya da `#kralin-sozu`). İçindekiler, bölüm açılışları ve üst menü ilgili sayfayı açar.
   - Görünmeyen sayfalar `inert`'tir; ekran okuyucuya yalnızca açık sayfalar okunur, sayfa değişimi `aria-live` ile duyurulur.
 - **Masa:** CSS 3B (kütüphane yok, `assets/css/desk.css`, `assets/js/desk.js`). Kamera, seçilen derginin dünyadaki dönüşümünün tersidir; hedefte dergi okuyucudaki kapağın piksel piksel yerindedir, çevresi okuyucunun zemin rengine döner, sonra sayfaya gidilir (hover'da önceden yükleme ve prerender). Okuyucudaki "Masa" bağlantısı ya da geri tuşu kamerayı aynı dergiden geri çeker. Fareyle hafif paralaks, ok tuşlarıyla dergiler arası gezinme, hareket azaltma açıkken doğrudan geçiş. Eski tek dergi adresleri (`/#kralin-sozu`) ilgili sayıya yönlenir.
-- **Sığdırma ve okunabilirlik tabanı:** Taşan sayfanın `--fit` çarpanı en çok %76'ya kadar düşer. Küçük yazıların piksel tabanı vardır (`max(px, calc(n * var(--u)))`): etiket ve künye 11–11.5px, gövde 12–13px. Böylece küçülen yalnızca başlıklar, görseller ve boşluklardır. Yine sığmayan sayfa küçülmez, kendi içinde kayar (`.is-scroll`, klavyeyle odaklanabilir). Ölçüm: 1366×768 ve üstünde hiçbir sayfa kaymaz; 1280×720'de yalnızca NeRoBoT ve RaiPy sayfaları kayar.
+- **Sığdırma ve okunabilirlik tabanı:** Taşan sayfanın `--fit` çarpanı en çok %76'ya kadar düşer. Küçük yazıların piksel tabanı vardır (`max(px, calc(n * var(--u)))`): etiket ve künye 11–11.5px, gövde 12–13px. Böylece küçülen yalnızca başlıklar, görseller ve boşluklardır. Yine sığmayan sayfa küçülmez, kendi içinde kayar (`.is-scroll`, klavyeyle odaklanabilir). Ölçüm: 1366×768 ve üstünde hiçbir sayfa kaymaz; 1280×720'de her sayıda en çok bir sayfa kayar.
 - **Sayfa altı:** Dış köşede sayfa numarası, iç köşede `YAZITAŞ · bölüm` künye satırı. Sığdırmadan etkilenmeyen `--u0` birimindedir.
 
 ## Renk

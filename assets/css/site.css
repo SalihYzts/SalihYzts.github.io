@@ -446,9 +446,12 @@ html:not(.reader) .page--ad .page-inner { min-height: 80dvh; }
 .lost-text { color: var(--ink-2); font-size: 1.2rem; }
 .lost .rv-links { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* ---------- Hareket azaltma ---------- */
+/* ---------- Hareket azaltma ----------
+   Windows'ta "Animasyon efektleri" kapalıyken de site hareketsiz kalmasın: süs animasyonları (logo kayması,
+   rozet damgası) kapanır, küçük geçişler kısalır; sayfa çevirme ve masa yakınlaşması kısa hâliyle oynar. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .masthead-word, .seal-disc { animation: none !important; }
+  *, *::before, *::after { transition-duration: .12s !important; }
 }
 
 /* Telefonda kapağın alt satırları sayfa çubuğunun arkasında kalmasın */
@@ -665,7 +668,7 @@ html[data-issue="ben"] { --issue: var(--ink); }
 html[data-issue="oyun"] { --issue: var(--red); }
 html[data-issue="yazilim"] { --issue: var(--blue); }
 /* Sayılar arası geçiş: tarayıcı destekliyorsa sayfalar yumuşakça birbirine karışır */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@view-transition { navigation: auto; }
 
 /* ---------- Çubuk: masaya dönüş ve sayı sekmeleri ---------- */
 .desk-link {
@@ -898,3 +901,53 @@ html[data-issue="yazilim"] { --issue: var(--blue); }
 /* Kısa içindekiler tek sütunda; uzunu (9 satır ve üstü) iki sütunda */
 .print .toc-rows { columns: auto; }
 .print .toc-rows:has(> li:nth-child(9)) { columns: 2; }
+
+/* ---------- Sade sayılar: Ben'in alet çantası, okul sayfasındaki rozetler, arka kapak künyesi ---------- */
+.kit { margin-top: auto; display: grid; gap: calc(6 * var(--u)); padding-top: calc(10 * var(--u)); border-top: calc(3 * var(--u)) solid var(--ink); }
+.kit-h { font-weight: 900; font-stretch: var(--w-head); font-size: max(14px, calc(18 * var(--u))); }
+.kit-list { display: grid; }
+.kit-list > div { display: grid; grid-template-columns: calc(118 * var(--u)) minmax(0, 1fr); gap: calc(10 * var(--u)); padding: calc(4 * var(--u)) 0; border-top: 1px solid var(--rule); font-size: max(11.5px, calc(12 * var(--u))); line-height: 1.35; }
+.kit-list dt { font-weight: 850; font-stretch: var(--w-cond); color: var(--blue); }
+.kit-list dd { color: var(--ink); }
+.page--editor .editor-text { font-size: calc(15.5 * var(--u)); }
+.badges { margin-top: auto; display: grid; gap: calc(8 * var(--u)); padding-top: calc(10 * var(--u)); border-top: calc(3 * var(--u)) solid var(--ink); }
+.badges-h { font-weight: 900; font-stretch: var(--w-head); font-size: max(14px, calc(18 * var(--u))); }
+.badges-h span { font-weight: 600; font-stretch: var(--w-cond); font-size: max(11.5px, calc(12 * var(--u))); color: var(--ink-2); margin-left: calc(6 * var(--u)); }
+.seals--mini { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(10 * var(--u)) calc(6 * var(--u)); margin: 0; }
+.seals--mini .seal-disc { width: calc(42 * var(--u)); min-width: 30px; margin-bottom: 0; }
+.seals--mini .seal-disc .px { width: calc(17 * var(--u)); height: calc(17 * var(--u)); min-width: 13px; min-height: 13px; }
+.seals--mini .seal-name { font-size: max(11px, calc(11.5 * var(--u))); }
+.seals--mini .seal-how { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.app .seals--mini, html:not(.reader) .seals--mini { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page--journey .entry { padding: calc(6 * var(--u)) 0; }
+.back-imprint { display: grid; gap: calc(4 * var(--u)); margin-top: calc(10 * var(--u)); }
+.back-imprint-h { font-weight: 900; font-stretch: var(--w-head); font-size: max(14px, calc(18 * var(--u))); }
+.back-imprint .imprint { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(16 * var(--u)); }
+.back-imprint .imprint > div { padding: calc(3 * var(--u)) 0; border-top-color: rgb(255 255 255 / .2); }
+.back-imprint .imprint dt { color: #b8b6ae; font-size: max(11px, calc(10.5 * var(--u))); }
+.back-imprint .imprint dd { font-size: max(12px, calc(12.5 * var(--u))); }
+.back-imprint .imprint-hint { color: #b8b6ae; font-size: max(11px, calc(11 * var(--u))); }
+.app .back-imprint .imprint { grid-template-columns: 1fr; }
+.editor-sign { font-size: max(12px, 1em); }
+.print .kit-list { grid-template-columns: 1fr 1fr; column-gap: calc(16 * var(--u)); }
+.print .kit-list > div { grid-template-columns: calc(84 * var(--u)) minmax(0, 1fr); }
+.notes-figs--1 img { aspect-ratio: 3 / 1; }
+.page--work .page-inner { gap: calc(10 * var(--u)); }
+.page--work .feature-title { border-bottom-width: 0; padding-bottom: 0; }
+.job { gap: calc(3 * var(--u)); padding-top: calc(9 * var(--u)); }
+.job-more a { padding: 2px 0; min-height: 28px; }
+.job-list { gap: calc(4 * var(--u)); }
+.job-more { margin-top: calc(-2 * var(--u)); }
+/* Telefon Ben kapağı: fotoğraf ve çıkartma ızgarada kendi satırında; hiçbir şeyin üstüne binmez */
+.app .cover--ben .cover-inner { grid-template-columns: 1fr auto; grid-template-rows: none; grid-template-areas: "issue issue" "mast mast" "sticker photo" "story story" "lines lines"; align-content: space-between; }
+.app .cover--ben .cover-photo { position: relative; grid-area: photo; top: auto; right: auto; bottom: auto; translate: none; width: min(40vw, 190px, 24dvh); margin: 4px 6px 10px 0; }
+.app .cover--ben .sticker { position: relative; grid-area: sticker; left: auto; top: auto; bottom: auto; align-self: center; justify-self: center; width: 88px; margin: 0; }
+.app .cover--ben .cover-story { max-width: none; }
+.app .cover--ben .sticker { right: auto; }
+.app .cover--ben .cover-photo { width: min(40vw, 190px, 21dvh); }
+.cover--ben .sticker { z-index: 3; }
+@media (max-height: 780px) {
+  .app .cover--ben .cover-photo { width: 118px; margin-bottom: 0; }
+  .app .cover--ben .cover-title { font-size: 46px; }
+  .app .cover--ben .sticker { width: 86px; }
+}

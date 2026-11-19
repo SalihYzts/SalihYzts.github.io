@@ -150,137 +150,45 @@
       },
       "pages": [
         {
-          "id": "kralin-sozu-oyun",
-          "type": "play",
-          "title": {
-            "tr": "Nasıl oynanır",
-            "en": "How it plays"
-          },
-          "deck": {
-            "tr": "Ekranda bar ya da sayı yok. Her şeyi dünyadan okursun.",
-            "en": "No bars or numbers on screen. You read everything from the world."
-          },
-          "items": [
-            {
-              "h": {
-                "tr": "Sorgula",
-                "en": "Question"
-              },
-              "t": {
-                "tr": "Adını, nereden ve neden geldiğini sor. Belgedeki mührü, mum rengini, ay damgasını ve onaylayan kâtibi emir tahtasıyla karşılaştır.",
-                "en": "Ask for a name, where they came from and why. Check the seal, the wax colour, the moon stamp and the approving clerk against the order board."
-              }
-            },
-            {
-              "h": {
-                "tr": "Aç ya da kov",
-                "en": "Open or turn away"
-              },
-              "t": {
-                "tr": "Dürüst bir ulağı geri çevirmek de bir haini içeri almak kadar pahalıya patlar.",
-                "en": "Turning away an honest courier costs as much as letting a traitor in."
-              }
-            },
-            {
-              "h": {
-                "tr": "Isın",
-                "en": "Keep warm"
-              },
-              "t": {
-                "tr": "Soğuğu nefesinin buharından, kenarlara çöken kırağıdan ve kalp atışından anlarsın. Odun az. Hainler şarap ve kürk teklif eder; kabul edersen surdakiler görür.",
-                "en": "You feel the cold in your breath, the frost creeping in at the edges and your heartbeat. Wood is scarce. Traitors offer wine and furs; take them and the men on the walls will see."
-              }
-            },
-            {
-              "h": {
-                "tr": "Karanlığı dinle",
-                "en": "Listen to the dark"
-              },
-              "t": {
-                "tr": "Ormandan uluma gelirse kurtlar, donmuş nehirde meşale görünürse haydutlar geliyordur. Doğru yöne dönüp boruyu öttürürsen okçular ok yağdırır.",
-                "en": "Howling from the forest means wolves; torches on the frozen river mean bandits. Face the right way and sound the horn, and the archers loose their arrows."
-              }
-            },
-            {
-              "h": {
-                "tr": "Güveni koru",
-                "en": "Keep their trust"
-              },
-              "t": {
-                "tr": "Kulelerdeki nöbetçiler sana güvenmemeye başlarsa arbaletlerini sana çevirir.",
-                "en": "If the guards in the towers stop trusting you, they turn their crossbows on you."
-              }
-            }
-          ],
-          "table": {
-            "title": {
-              "tr": "Üç gece",
-              "en": "Three nights"
-            },
-            "rows": [
-              [
-                {
-                  "tr": "I. Gece · Söz",
-                  "en": "Night I · The promise"
-                },
-                {
-                  "tr": "Kral sıcak giysi sözü verir. Kaleden ziyafet sesleri gelir.",
-                  "en": "The king promises warm clothes. Sounds of a feast drift from the castle."
-                }
-              ],
-              [
-                {
-                  "tr": "II. Gece · Yine söz",
-                  "en": "Night II · Another promise"
-                },
-                {
-                  "tr": "“Seni unuttum, değil mi?” Bu kez kendi kürkünü göndereceğine söz verir.",
-                  "en": "“I forgot you, didn't I?” This time he promises his own fur."
-                }
-              ],
-              [
-                {
-                  "tr": "III. Gece · Son söz",
-                  "en": "Night III · The last promise"
-                },
-                {
-                  "tr": "Tipi, sık saldırılar ve iki ipucu taşıyan hainler. Gece yarısından sonra saray hizmetkârı elinde kürkle kapıya gelir…",
-                  "en": "A blizzard, frequent attacks and traitors carrying two clues. After midnight a palace servant comes to the gate holding a fur…"
-                }
-              ]
-            ]
-          }
-        },
-        {
-          "id": "kralin-sozu-yapim",
+          "id": "kralin-sozu-ici",
           "type": "notes",
           "title": {
-            "tr": "Yapım notları",
-            "en": "Making of"
+            "tr": "Oyunun içi",
+            "en": "Inside the game"
           },
           "deck": {
-            "tr": "Tek kişilik bir proje: kod, denge ve performans.",
-            "en": "A one-person project: code, balance and performance."
+            "tr": "Ekranda bar ya da sayı yok; her şeyi dünyadan okursun. Tek kişilik bir proje: kod, denge ve performans.",
+            "en": "No bars or numbers on screen; you read everything from the world. A one-person project: code, balance and performance."
           },
           "numbers": [
             {
               "v": {
-                "tr": "10 + 2",
-                "en": "10 + 2"
+                "tr": "3",
+                "en": "3"
               },
               "k": {
-                "tr": "son ve ara şafak",
-                "en": "endings and interim dawns"
+                "tr": "gece",
+                "en": "nights"
               }
             },
             {
               "v": {
-                "tr": "14",
-                "en": "14"
+                "tr": "17",
+                "en": "17"
               },
               "k": {
-                "tr": "başarım",
-                "en": "achievements"
+                "tr": "ziyaretçi türü",
+                "en": "visitor types"
+              }
+            },
+            {
+              "v": {
+                "tr": "10",
+                "en": "10"
+              },
+              "k": {
+                "tr": "son",
+                "en": "endings"
               }
             },
             {
@@ -307,52 +215,42 @@
           "items": [
             {
               "h": {
-                "tr": "Kodla kurulan sahne",
-                "en": "A scene built in code"
+                "tr": "Sorgula",
+                "en": "Question"
               },
               "t": {
-                "tr": "Sahnenin tamamı kodla kuruluyor. Oyunun kuralları Unity'den bağımsız bir çekirdekte duruyor.",
-                "en": "The whole scene is built in code. The rules live in a core that doesn't depend on Unity."
+                "tr": "Adını, nereden ve neden geldiğini sor. Belgedeki mührü, mum rengini, ay damgasını ve onaylayan kâtibi emir tahtasıyla karşılaştır.",
+                "en": "Ask for a name, where they came from and why. Check the seal, the wax colour, the moon stamp and the approving clerk against the order board."
               }
             },
             {
               "h": {
-                "tr": "2000 gecelik denge",
-                "en": "2,000 nights of balance"
+                "tr": "Aç ya da kov",
+                "en": "Open or turn away"
               },
               "t": {
-                "tr": "Zorluğu 2000 gecelik bir simülasyonla ayarladım. Ekran açmadan çalışan otomatik test botları kurdum.",
-                "en": "I tuned the difficulty with a 2,000-night simulation and built automated test bots that run without opening a window."
+                "tr": "Dürüst bir ulağı geri çevirmek de bir haini içeri almak kadar pahalıya patlar.",
+                "en": "Turning away an honest courier costs as much as letting a traitor in."
               }
             },
             {
               "h": {
-                "tr": "Saat yok",
-                "en": "No clock"
+                "tr": "Isın ve dinle",
+                "en": "Keep warm, listen"
               },
               "t": {
-                "tr": "Zamanı ay gösterir: sağdaki dağların ardından doğar, gece yarısı tepededir. Saat başı uzaktan kale çanı çalar.",
-                "en": "The moon tells the time: it rises behind the mountains on the right and is overhead at midnight. A castle bell rings on the hour."
+                "tr": "Soğuğu nefesinden ve kalp atışından anlarsın; odun az. Ormandan uluma gelirse kurtlar geliyordur: doğru yöne dönüp boruyu öttür.",
+                "en": "You feel the cold in your breath and heartbeat; wood is scarce. Howling from the forest means wolves: face the right way and sound the horn."
               }
             },
             {
               "h": {
-                "tr": "Herkese göre",
-                "en": "Made to adjust"
+                "tr": "Kodla kurulan oyun",
+                "en": "Built in code"
               },
               "t": {
-                "tr": "Üç zorluk seviyesi, tuş atama, oyun kolu desteği ve altyazı boyutu ayarı var. Seslendirme yerine her karakterin kendine özgü bir konuşma sesi var.",
-                "en": "Three difficulty levels, key remapping, controller support and subtitle size. Instead of voice acting, every character has its own speech blip."
-              }
-            },
-            {
-              "h": {
-                "tr": "Hızlı",
-                "en": "Fast"
-              },
-              "t": {
-                "tr": "Vulkan ile derlendi. RTX 4060'ta 1080p ve Yüksek ayarda ortalama kare süresi 1,6 ms.",
-                "en": "Built with Vulkan. Average frame time on an RTX 4060 at 1080p, High: 1.6 ms."
+                "tr": "Sahnenin tamamı kodla kuruluyor, kurallar Unity'den bağımsız bir çekirdekte. Zorluğu 2000 gecelik bir simülasyonla ve ekran açmadan çalışan test botlarıyla ayarladım.",
+                "en": "The whole scene is built in code and the rules live in a core that doesn't depend on Unity. I tuned the difficulty with a 2,000-night simulation and headless test bots."
               }
             }
           ],
@@ -364,15 +262,6 @@
               "alt": {
                 "tr": "Boru öttürülünce okçular karanlığa ok yağdırıyor",
                 "en": "Sound the horn and the archers loose arrows into the dark"
-              }
-            },
-            {
-              "src": "kralin-sozu-sky-midnight.webp",
-              "w": 1200,
-              "h": 675,
-              "alt": {
-                "tr": "Gece yarısı: ay kulelerin tam üstünde",
-                "en": "Midnight: the moon right above the towers"
               }
             }
           ]
@@ -449,7 +338,8 @@
       "team": {
         "tr": "3 kişilik ekip",
         "en": "Team of 3"
-      }
+      },
+      "half": true
     },
     {
       "id": "last-dawn",
@@ -513,7 +403,8 @@
       "team": {
         "tr": "5 kişilik ekip, Volpen",
         "en": "Team of 5, Volpen"
-      }
+      },
+      "half": true
     },
     {
       "id": "pati-rotasi",
@@ -572,12 +463,13 @@
           "label": "source",
           "href": "https://github.com/SalihYzts/pati-rotasi"
         }
-      ]
+      ],
+      "half": true
     },
     {
       "id": "lets-cook-a-mask",
       "track": "game",
-      "tier": "card",
+      "tier": "compact",
       "hidden": false,
       "title": "Let's Cook a Mask",
       "subtitle": {
@@ -631,8 +523,7 @@
           "label": "source",
           "href": "https://github.com/SalihYzts/GGJ-2026-BUG-Ne-Yapsak-Yahu"
         }
-      ],
-      "half": true
+      ]
     },
     {
       "id": "the-rolling-pizz",
@@ -1012,139 +903,7 @@
       "quote": {
         "tr": "Tek başıma geliştirip 19 dilde yayına aldım.",
         "en": "I built it on my own and shipped it in 19 languages."
-      },
-      "pages": [
-        {
-          "id": "myeverythinglist-yapim",
-          "type": "notes",
-          "title": {
-            "tr": "Yapım notları",
-            "en": "Making of"
-          },
-          "deck": {
-            "tr": "Ağustos'tan Ekim'e tek başıma: bir ürünün altında ne var?",
-            "en": "August to October, on my own: what's under the hood?"
-          },
-          "numbers": [
-            {
-              "v": {
-                "tr": "~58 bin",
-                "en": "~58k"
-              },
-              "k": {
-                "tr": "satır TypeScript",
-                "en": "lines of TypeScript"
-              }
-            },
-            {
-              "v": {
-                "tr": "261",
-                "en": "261"
-              },
-              "k": {
-                "tr": "commit",
-                "en": "commits"
-              }
-            },
-            {
-              "v": {
-                "tr": "148",
-                "en": "148"
-              },
-              "k": {
-                "tr": "SQL migration",
-                "en": "SQL migrations"
-              }
-            },
-            {
-              "v": {
-                "tr": "20",
-                "en": "20"
-              },
-              "k": {
-                "tr": "Edge Function",
-                "en": "Edge Functions"
-              }
-            },
-            {
-              "v": {
-                "tr": "19",
-                "en": "19"
-              },
-              "k": {
-                "tr": "dil",
-                "en": "languages"
-              }
-            },
-            {
-              "v": {
-                "tr": "5",
-                "en": "5"
-              },
-              "k": {
-                "tr": "içe aktarma kaynağı",
-                "en": "import sources"
-              }
-            }
-          ],
-          "items": [
-            {
-              "h": {
-                "tr": "Çökmeyen arama",
-                "en": "Search that doesn't fall over"
-              },
-              "t": {
-                "tr": "Arama birden çok kaynağa gidiyor; biri çökünce diğerine geçiyor. Aynı eseri kaynaklar arasında Wikidata ile eşleştirdim. Anlama göre arama da var.",
-                "en": "Search queries several sources and falls back when one goes down. I matched the same title across sources with Wikidata. There's also search by meaning."
-              }
-            },
-            {
-              "h": {
-                "tr": "Veritabanında güvenlik",
-                "en": "Security in the database"
-              },
-              "t": {
-                "tr": "Supabase'de satır düzeyi güvenlik (RLS) ve Edge Function'lar. Paylaşılan bağlantıların önizleme kartlarını bir Cloudflare Worker üretiyor.",
-                "en": "Row-level security (RLS) and Edge Functions on Supabase. A Cloudflare Worker renders the preview cards for shared links."
-              }
-            },
-            {
-              "h": {
-                "tr": "Listeni getir",
-                "en": "Bring your list"
-              },
-              "t": {
-                "tr": "AniList, Steam, MyAnimeList, Goodreads ve Letterboxd'dan içe aktarma.",
-                "en": "Imports from AniList, Steam, MyAnimeList, Goodreads and Letterboxd."
-              }
-            },
-            {
-              "h": {
-                "tr": "Sosyal",
-                "en": "Social"
-              },
-              "t": {
-                "tr": "Takip, mesaj, inceleme, moderasyon, rozetler ve mini oyunlar.",
-                "en": "Follows, messages, reviews, moderation, badges and mini-games."
-              }
-            },
-            {
-              "h": {
-                "tr": "Her yerde",
-                "en": "Everywhere"
-              },
-              "t": {
-                "tr": "PWA olarak telefona kuruluyor; Tauri ile masaüstü sürümü (.deb, .exe) var.",
-                "en": "Installs on phones as a PWA, with desktop builds (.deb, .exe) made with Tauri."
-              }
-            }
-          ],
-          "quote": {
-            "tr": "En çok farklı veri kaynaklarını birbiriyle eşleştirmek ve büyüyen bir kod tabanını düzenli tutmak konusunda öğrendim.",
-            "en": "I learned most about matching different data sources and keeping a growing codebase tidy."
-          }
-        }
-      ]
+      }
     },
     {
       "id": "nerobot",
@@ -1170,12 +929,12 @@
       },
       "points": {
         "tr": [
-          "Sağlayıcıdan bağımsız bir AI katmanı yazdım: yerel modeller (Ollama, LM Studio, llama.cpp, vLLM), bulut API'leri (OpenAI, OpenRouter, Groq, Together AI) ve CLI ajanları (Claude Code, Codex, Gemini CLI) aynı arayüzle çalışıyor.",
+          "Sağlayıcıdan bağımsız bir AI katmanı yazdım: yerel modeller (Ollama, llama.cpp), bulut API'leri ve Claude Code, Codex gibi CLI ajanları aynı arayüzle çalışıyor.",
           "Görsel, PDF ve Word okuma, AI ile görsel üretimi, kullanıcı başına hız sınırlama ve bir yönetici paneli ekledim.",
           "Global kısayolla açılan hızlı bir sohbet var. Uygulama GitHub Releases üzerinden kendini güncelliyor."
         ],
         "en": [
-          "I wrote a provider-agnostic AI layer: local models (Ollama, LM Studio, llama.cpp, vLLM), cloud APIs (OpenAI, OpenRouter, Groq, Together AI) and CLI agents (Claude Code, Codex, Gemini CLI) all work through one interface.",
+          "I wrote a provider-agnostic AI layer: local models (Ollama, llama.cpp), cloud APIs and CLI agents like Claude Code and Codex all work through one interface.",
           "I added image, PDF and Word reading, AI image generation, per-user rate limiting and an admin panel.",
           "A quick chat opens with a global shortcut, and the app updates itself through GitHub Releases."
         ]
@@ -1224,7 +983,8 @@
           "label": "source",
           "href": "https://github.com/SalihYzts/NeRoBoT"
         }
-      ]
+      ],
+      "half": true
     },
     {
       "id": "raipy",
@@ -1322,7 +1082,8 @@
       },
       "art": null,
       "gallery": [],
-      "links": []
+      "links": [],
+      "half": true
     },
     {
       "id": "heren-agent",
@@ -1404,7 +1165,8 @@
           "label": "source",
           "href": "https://github.com/SalihYzts/heren-agent"
         }
-      ]
+      ],
+      "half": true
     },
     {
       "id": "parsel",
@@ -1475,112 +1237,11 @@
       "art": "parcel",
       "gallery": [],
       "links": [],
-      "pages": [
-        {
-          "id": "parsel-dosya",
-          "type": "notes",
-          "title": {
-            "tr": "Staj dosyası",
-            "en": "Internship file"
-          },
-          "deck": {
-            "tr": "Stoneograph, Ağustos 2026: emlak sektörü için tapu doğrulamalı bir pazaryeri.",
-            "en": "Stoneograph, August 2026: a land marketplace with title-deed verification."
-          },
-          "numbers": [
-            {
-              "v": {
-                "tr": "~10 bin",
-                "en": "~10k"
-              },
-              "k": {
-                "tr": "satır backend kodu",
-                "en": "lines of backend code"
-              }
-            },
-            {
-              "v": {
-                "tr": "103",
-                "en": "103"
-              },
-              "k": {
-                "tr": "test",
-                "en": "tests"
-              }
-            },
-            {
-              "v": {
-                "tr": "TR/EN",
-                "en": "TR/EN"
-              },
-              "k": {
-                "tr": "arayüz",
-                "en": "interface"
-              }
-            }
-          ],
-          "items": [
-            {
-              "h": {
-                "tr": "Tapu doğrulama",
-                "en": "Title-deed check"
-              },
-              "t": {
-                "tr": "Parselleri TKGM üzerinden sorgulayan “Tapu Doğrulanmış” rozetini kurdum. Shapely ve pyproj ile eğime göre düzeltilmiş alan ve yükseklik analizi ekledim, KML/KMZ desteği verdim.",
-                "en": "I built a “title-verified” badge that looks parcels up in Turkey's land registry (TKGM), added slope-corrected area and elevation analysis with Shapely and pyproj, and KML/KMZ support."
-              }
-            },
-            {
-              "h": {
-                "tr": "Canlı açık artırma",
-                "en": "Live auctions"
-              },
-              "t": {
-                "tr": "Son saniye teklifinde süreyi uzatan anti-sniping, yarış koşullarına karşı güvenli teklif işleme ve WebSocket ile anlık akış.",
-                "en": "Anti-sniping (a last-second bid extends the timer), race-safe bid handling and real-time updates over WebSocket."
-              }
-            },
-            {
-              "h": {
-                "tr": "Sanal drone videosu",
-                "en": "Virtual drone videos"
-              },
-              "t": {
-                "tr": "Fotogerçekçi 3D harita üzerinde Playwright ve ffmpeg ile seslendirmeli, altyazılı tanıtım videosu üreten bir hat kurdum.",
-                "en": "A pipeline that renders narrated, subtitled promo videos over a photorealistic 3D map with Playwright and ffmpeg."
-              }
-            },
-            {
-              "h": {
-                "tr": "Yalnızca verilen bilgiyle",
-                "en": "Only the facts given"
-              },
-              "t": {
-                "tr": "Claude API ile ilan metinlerini yalnızca verilen bilgilere dayanarak yazdırdım.",
-                "en": "Used the Claude API to write listing text based only on the facts provided."
-              }
-            },
-            {
-              "h": {
-                "tr": "Giriş ve arama",
-                "en": "Sign-in and search"
-              },
-              "t": {
-                "tr": "JWT ve Google OAuth ile giriş, haritada çokgen çizerek arama ve TR/EN arayüz. Danışmanım için sunucu barındırma maliyetlerini karşılaştıran bir rapor da hazırladım.",
-                "en": "JWT and Google OAuth sign-in, search by drawing a polygon on the map and a TR/EN interface. I also wrote a hosting cost comparison for my mentor."
-              }
-            }
-          ],
-          "quote": {
-            "tr": "Gerçek bir sektör problemi üzerinde çalışmak ve bir backend'i testleriyle birlikte büyütmek bana çok şey kattı.",
-            "en": "Working on a real industry problem and growing a backend together with its tests taught me a lot."
-          }
-        }
-      ],
       "team": {
         "tr": "Stoneograph, staj",
         "en": "Stoneograph, internship"
-      }
+      },
+      "half": true
     },
     {
       "id": "kafe-finans",

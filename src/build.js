@@ -123,23 +123,14 @@ function site(lang) {
     const run = `${D("issueWord")} ${issue.n} · ${esc(L(issue.name))}`;
     const blocks = [];
     const add = (b) => blocks.push(b);
-    add({ even: true, pages: [
-      { id: "icindekiler", cls: "page--contents sec--ink", label: T("tocTitle"), run, render: (x) => contentsPage(x) },
-      { id: "editor", cls: `page--editor sec--${key === "yazilim" ? "code" : "game"}`, label: esc(L(issue.editor.title)), run, anchors: key === "ben" ? ["kunye"] : [], toc: { title: esc(L(issue.editor.title)) }, render: () => editorPage(issue) },
-    ] });
-
     if (key === "ben") {
       add({ even: true, pages: [
-        { id: "is", cls: "page--work sec--ink", label: lang === "tr" ? "Dosya: İş" : "File: Work", run, toc: { title: lang === "tr" ? "Dosya: İş" : "File: Work", sub: "Petra Cafe, Stoneograph, Volpen" }, render: (x) => workPage(C.work.slice(0, 1), true, x) },
-        { id: "is-2", cls: "page--work sec--ink", label: lang === "tr" ? "Dosya: İş (2)" : "File: Work (2)", run, render: (x) => workPage(C.work.slice(1), false, x) },
+        { id: "editor", cls: "page--editor sec--game", label: esc(L(issue.editor.title)), run, render: () => editorPage(issue) },
+        { id: "is", cls: "page--work sec--ink", label: lang === "tr" ? "Dosya: İş" : "File: Work", run, render: () => workPage(C.work) },
       ] });
       add({ even: true, pages: [
-        { id: "yolculuk", cls: "page--journey sec--ink", label: lang === "tr" ? "Okul ve topluluk" : "School and community", run, toc: { title: lang === "tr" ? "Okul ve topluluk" : "School and community", sub: lang === "tr" ? "ÇOMÜ, kulüp, jamler" : "ÇOMÜ, the club, jams" }, render: () => journeyPage(C.school) },
-        { id: "rozetler", cls: "page--awards sec--game", label: T("awardsTitle"), run, toc: { title: T("awardsTitle"), sub: T("awardsDeck") }, render: () => awardsPage() },
-      ] });
-      add({ even: true, pages: [
-        { id: "rehber", cls: "page--guide sec--code", label: T("guideTitle"), run, toc: { title: T("guideTitle") }, render: () => guidePage() },
-        { id: "mektup", cls: "page--letters sec--game", label: T("lettersTitle"), run, toc: { title: T("lettersTitle"), sub: lang === "tr" ? "E-posta, CV ve okur kuponu" : "Email, CV and the reader coupon" }, render: () => lettersPage() },
+        { id: "yolculuk", cls: "page--journey sec--ink", label: lang === "tr" ? "Okul, topluluk ve rozetler" : "School, community and badges", run, anchors: ["rozetler"], render: () => journeyPage(C.school) },
+        { id: "mektup", cls: "page--letters sec--game", label: T("lettersTitle"), run, render: () => lettersPage() },
       ] });
     } else {
       const track = key === "oyun" ? "game" : "code";
@@ -180,7 +171,6 @@ function site(lang) {
       const briefs = items.filter((p) => p.tier === "compact");
       const briefsTitle = T(track === "game" ? "briefsGame" : "briefsCode");
       if (briefs.length) add({ pages: [{ id: `${key}-kisa`, cls: `page--briefs sec--${track}`, label: briefsTitle, run, anchors: briefs.map((p) => p.id), toc: { title: briefsTitle, briefs: briefs.map((p) => p.title) }, render: () => briefsPage(briefsTitle, briefs) }] });
-      if (key === "oyun") add({ pages: [{ id: "topluluk", cls: "page--community sec--game", label: esc(L(C.community.title)), run, toc: { title: esc(L(C.community.title)), sub: lang === "tr" ? "Oyun Tasarımı Kulübü ve jamler" : "The Game Design Club and jams" }, render: (x) => communityPage(x) }] });
     }
 
     // Sayfalama: açılımlar çift sayfadan başlar, arka kapak çift numaralı (açılımın solu) kalır
@@ -223,16 +213,18 @@ function site(lang) {
           : extLink(c.sticker.href, `<span class="sticker-top">${esc(L(c.sticker.top))}</span><span class="sticker-main">${esc(L(c.sticker.main))}</span>`, "sticker"))
         : A(c.sticker.href, "sticker", `<span class="sticker-top">${esc(L(c.sticker.top))}</span><span class="sticker-main">${esc(L(c.sticker.main))}</span>`);
     const art = {
-      ben: `<span class="cover-photo"><img src="/assets/img/salih.webp" width="480" height="480" alt="${isStatic ? "" : T("photoAlt")}" fetchpriority="high"><span class="cover-tape" aria-hidden="true"></span><span class="cover-photo-cap" aria-hidden="true">Çanakkale, 2026</span></span>`,
+      ben: "",
       oyun: `<img class="cover-art" src="/assets/img/kralin-sozu-gate_view.webp" width="1200" height="675" alt="${isStatic ? "" : T("coverAlt")}" fetchpriority="high">`,
       yazilim: `<span class="cover-screen"><img src="/assets/img/myeverythinglist.webp" width="2000" height="1125" alt="${isStatic ? "" : esc(lang === "tr" ? "MyEverythingList'in ana sayfası" : "MyEverythingList's home page")}" fetchpriority="high"></span>`,
     }[issue.key];
+    const photo = issue.key === "ben" ? `<span class="cover-photo"><img src="/assets/img/salih.webp" width="480" height="480" alt="${isStatic ? "" : T("photoAlt")}" fetchpriority="high"><span class="cover-tape" aria-hidden="true"></span><span class="cover-photo-cap" aria-hidden="true">Çanakkale, 2026</span></span>` : "";
     const storyHref = { ben: "#editor", oyun: "#kralin-sozu", yazilim: "#myeverythinglist" }[issue.key];
     return `
       ${art}
       <div class="cover-inner">
         <p class="cover-issue"><span>${D("issueWord")} ${issue.n}</span><span>${T("issueDate")}</span><span class="cover-issue-name">${esc(L(issue.name))}</span></p>
         <${Mast} class="masthead"><span class="masthead-word" lang="tr" translate="no" aria-hidden="true">YAZITAŞ</span><span class="cover-name"><span lang="tr">Salih Yazıtaş</span>, ${lang === "tr" ? "oyun ve yazılım geliştirici" : "game & software developer"}<span class="sr"> · ${D("issueWord")} ${issue.n}: ${esc(L(issue.name))}</span></span></${Mast}>
+        ${photo}
         ${A(storyHref, "cover-story", `<span class="cover-kicker">${esc(L(c.kicker))}</span><span class="cover-title"${issue.key === "yazilim" ? ' translate="no" lang="en"' : ""}>${esc(L(c.title))}</span><span class="cover-deck">${esc(L(c.deck))}</span>`)}
         <ul class="cover-lines">${c.lines.map((l) => `
           <li>${A(l.href, "cover-line", `<span class="cl-big">${esc(L(l.big))}</span><span class="cl-text">${esc(L(l.text))}</span>`)}</li>`).join("")}
@@ -249,23 +241,6 @@ function site(lang) {
       </ul>`;
   }
 
-  function contentsPage(x) {
-    const rows = x.pages.filter((pg) => pg.toc).map((pg) => {
-      const t = pg.toc;
-      const sub = t.briefs ? `<span class="toc-sub" translate="no">${t.briefs.map(esc).join(", ")}</span>` : t.sub ? `<span class="toc-sub">${t.sub}</span>` : "";
-      return `
-          <li${t.cover ? ' class="toc-cover-row"' : ""}><a href="#${pg.id}"><span class="toc-pg">${pn(pg.id)}</span><span class="toc-t">${t.cover ? `<span class="toc-k">${lang === "tr" ? "Kapak konusu" : "Cover story"}</span>` : ""}<span class="toc-name">${t.title}</span>${sub}</span></a></li>`;
-    }).join("");
-    return `
-      <h2 class="toc-title">${T("tocTitle")}</h2>
-      <ol class="toc-rows">${rows}
-      </ol>
-      <section class="toc-shelf" aria-labelledby="toc-shelf-h">
-        <h3 class="toc-shelf-h" id="toc-shelf-h">${D("shelf")}</h3>
-        ${shelf(x.issue, "shelf")}
-      </section>`;
-  }
-
   function editorPage(issue) {
     const e = issue.editor;
     const nums = e.numbers ? `
@@ -279,10 +254,12 @@ function site(lang) {
       ${ben ? `<p class="editor-cv">
         <a class="btn btn--solid" href="${cvHref}" download>${icon("download")}<span>${T(lang === "tr" ? "cvTr" : "cvEn")}</span></a>
       </p>
-      <section class="imprint-box" aria-labelledby="kunye-h">
-        <h3 class="imprint-title" id="kunye-h">${T("imprintTitle")}</h3>
-        <dl class="imprint">${C.ui.imprint.map((r) => `<div><dt>${esc(L(r.k))}</dt><dd>${esc(L(r.v))}</dd></div>`).join("")}</dl>
-        <p class="imprint-hint">${T("footer")} ${T("footerHint")}</p>
+      <section class="kit" aria-labelledby="kit-h">
+        <h3 class="kit-h" id="kit-h">${lang === "tr" ? "Alet çantası" : "Toolkit"}</h3>
+        <dl class="kit-list">
+          <div><dt>${T("guideLangs")}</dt><dd>${C.languages.map(esc).join(", ")}</dd></div>
+          ${C.skills.map((k) => `<div><dt>${esc(L(k.branch))}</dt><dd>${k.items.map((i) => esc(split(i))).join(", ")}</dd></div>`).join("")}
+        </dl>
       </section>` : nums}`;
   }
 
@@ -301,7 +278,7 @@ function site(lang) {
           <h3 class="${titleCls(p, "rv-title")}" id="${esc(p.id)}-h" translate="no" lang="${titleLang(p.title)}">${esc(p.title)}</h3>
           <p class="duo-meta">${esc(L(p.kind))}${L(p.date) ? `, ${esc(L(p.date))}` : ""}${L(p.team) ? ` · ${esc(L(p.team))}` : ""}</p>
           <p class="rv-deck">${esc(L(p.pitch))}</p>
-          ${body(p, "runin")}
+          ${body({ ...p, points: { tr: (p.points.tr || []).slice(0, 2), en: (p.points.en || []).slice(0, 2) } }, "runin")}
           ${statsList(p)}
           <p class="duo-tech">${p.tech.map(esc).join(", ")}</p>
           ${actions(p)}
@@ -382,7 +359,7 @@ function site(lang) {
             <h3 class="${titleCls(p, "brief-title")}" translate="no" lang="${titleLang(p.title)}">${esc(p.title)}</h3>
             ${sub ? `<p class="brief-sub" lang="${titleLang(sub)}">${esc(sub)}</p>` : ""}
             <p class="brief-meta">${esc(L(p.kind))}${L(p.date) ? `, ${esc(L(p.date))}` : ""}</p>
-            <p class="brief-pitch">${esc(L(p.pitch))}</p>
+            <p class="brief-pitch">${esc(L(p.pitch).replace(/^(.{40,}?[.!?])\s.*$/s, "$1"))}</p>
             ${p.links.length ? `<p class="brief-links">${p.links.map((l) => extLink(l.href, esc(L(C.ui.links[l.label])))).join("")}</p>` : ""}
           </div>
         </li>`;
@@ -395,7 +372,7 @@ function site(lang) {
   }
 
   // Ben: iş deneyimi. Her kaydın altında başka sayıdaki ilgili sayfaya bağlantı
-  function workPage(list, first) {
+  function workPage(list) {
     const job = (j) => {
       const l = j.link, target = l && visible.find((p) => p.id === l.id);
       const more = target ? `<p class="job-more"><a href="${xref(l.issue, l.id)}">${lang === "tr" ? `${esc(L(issueOf(l.issue).name))} sayısında` : `In the ${esc(L(issueOf(l.issue).name))} issue`}: <span translate="no">${esc(target.title)}</span>, ${pageWord} ${pnIn(l.issue, l.id)} →</a></p>` : "";
@@ -404,21 +381,19 @@ function site(lang) {
         <p class="job-date">${esc(L(j.date))}</p>
         <h3 class="job-title">${esc(L(j.title))}</h3>
         <p class="job-org">${esc(L(j.org))}</p>
-        <ul class="job-list">${L(j.bullets).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-        <p class="job-meta">${esc(L(j.meta))}</p>
-        ${j.numbers ? `<dl class="editor-nums job-nums">${j.numbers.map((n) => `<div><dt>${esc(L(n.k))}</dt><dd>${esc(L(n.v))}</dd></div>`).join("")}</dl>` : ""}
+        <ul class="job-list">${L(j.bullets).slice(0, 2).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
         ${more}
       </article>`;
     };
     return `
-      ${first ? `<h2 class="feature-title">${lang === "tr" ? "Dosya: İş" : "File: Work"}</h2><p class="feature-deck">${lang === "tr" ? "Serbest danışmanlık, staj ve kurduğum ekip. En yenisi en üstte." : "Freelance consulting, an internship and the studio I founded. Newest first."}</p>` : ""}
+      <h2 class="feature-title">${lang === "tr" ? "Dosya: İş" : "File: Work"}</h2>
       ${list.map(job).join("")}`;
   }
 
   const statusIcon = { active: "flag", done: "check", locked: "lock" };
   function journeyPage(list) {
     const entry = (q) => {
-      const goals = L(q.goals) || [];
+      const goals = (L(q.goals) || []).slice(0, 1);
       return `
         <li class="entry entry--${q.status}">
           <p class="entry-date">${esc(L(q.date)) || "&nbsp;"}<span class="entry-status">${icon(statusIcon[q.status])}${esc(L(C.ui.status[q.status]))}</span></p>
@@ -431,31 +406,14 @@ function site(lang) {
     };
     return `
       <h2 class="feature-title">${lang === "tr" ? "Okul ve topluluk" : "School and community"}</h2>
-      <p class="feature-deck">${lang === "tr" ? "Okul, kulüp, jamler ve ilk işler. En yenisi en üstte." : "School, the club, jams and early roles. Newest first."}</p>
-      <ol class="timeline">${list.map(entry).join("")}</ol>`;
-  }
-
-  function awardsPage() {
-    return `
-      <h2 class="feature-title">${T("awardsTitle")}</h2>
-      <p class="feature-deck">${T("awardsDeck")}</p>
-      <ul class="seals">${C.achievements.map((a) => `
-        <li class="seal"><span class="seal-disc">${icon(a.icon)}</span><span class="seal-name">${esc(L(a.name))}</span><span class="seal-how">${esc(L(a.how))}</span></li>`).join("")}
-        <li class="seal seal--locked" id="secret-badge"><span class="seal-disc">${icon("lock")}</span><span class="seal-name">${T("secretName")}</span><span class="seal-how">${T("secretHint")}</span></li>
-      </ul>`;
-  }
-
-  function guidePage() {
-    return `
-      <h2 class="feature-title">${T("guideTitle")}</h2>
-      <p class="feature-deck">${T("guideDeck")}</p>
-      <table class="guide">
-        <thead><tr><th scope="col">${T("guideCat")}</th><th scope="col">${T("guideTools")}</th><th scope="col">${T("guideUsed")}</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">${T("guideLangs")}</th><td data-label="${T("guideTools")}">${C.languages.map(esc).join(", ")}</td><td data-label="${T("guideUsed")}">${lang === "tr" ? "Bütün projeler" : "Every project"}</td></tr>
-          ${C.skills.map((s) => `<tr><th scope="row">${esc(L(s.branch))}</th><td data-label="${T("guideTools")}">${s.items.map((i) => esc(split(i))).join(", ")}</td><td data-label="${T("guideUsed")}">${esc(L(s.used))}</td></tr>`).join("\n          ")}
-        </tbody>
-      </table>`;
+      <ol class="timeline">${list.map(entry).join("")}</ol>
+      <section class="badges" id="rozetler" aria-labelledby="rozet-h">
+        <h3 class="badges-h" id="rozet-h">${T("awardsTitle")} <span>${T("awardsDeck")}</span></h3>
+        <ul class="seals seals--mini">${C.achievements.map((a) => `
+          <li class="seal" title="${esc(L(a.how))}"><span class="seal-disc">${icon(a.icon)}</span><span class="seal-name">${esc(L(a.name))}</span><span class="seal-how">${esc(L(a.how))}</span></li>`).join("")}
+          <li class="seal seal--locked" id="secret-badge"><span class="seal-disc">${icon("lock")}</span><span class="seal-name">${T("secretName")}</span><span class="seal-how">${T("secretHint")}</span></li>
+        </ul>
+      </section>`;
   }
 
   function lettersPage() {
@@ -484,26 +442,6 @@ function site(lang) {
       </ul>`;
   }
 
-  // Oyun: kulüp ve jamler
-  function communityPage() {
-    const c = C.community;
-    return `
-      <h2 class="feature-title">${esc(L(c.title))}</h2>
-      <p class="feature-deck">${esc(L(c.deck))}</p>
-      <ul class="crew">${c.entries.map((e) => {
-        const target = e.link && visible.find((p) => p.id === e.link.id);
-        return `
-        <li class="crew-item">
-          <p class="crew-big" aria-hidden="true">${esc(L(e.big))}</p>
-          <h3 class="crew-title">${esc(L(e.title))}</h3>
-          <p class="crew-role">${esc(L(e.role))}</p>
-          <p class="crew-text">${esc(L(e.text))}</p>
-          ${target ? `<p class="crew-more"><a href="${xref(e.link.issue, e.link.id)}"><span translate="no">${esc(target.title)}</span>, ${e.link.issue === current ? "" : `${esc(L(issueOf(e.link.issue).name))} · `}${pageWord} ${pnIn(e.link.issue, e.link.id)} →</a></p>` : ""}
-        </li>`;
-      }).join("")}
-      </ul>`;
-  }
-
   function adPageHtml(ad) {
     const cta = ad.cv
       ? `<a class="btn btn--ad" href="${cvHref}" download>${icon("download")}<span>${esc(L(ad.cta))}</span></a>`
@@ -522,10 +460,15 @@ function site(lang) {
     const next = b.next ? L(b.next) : [];
     return `
       ${b.image ? `<div class="back-art"><img src="/assets/img/${b.image}" width="960" height="600" alt="" loading="lazy" decoding="async"></div>` : ""}
-      ${b.image ? "" : `<p class="back-num" aria-hidden="true">${issue.n}</p>`}
+      ${b.image || issue.key === "ben" ? "" : `<p class="back-num" aria-hidden="true">${issue.n}</p>`}
       <p class="back-mast" lang="tr" translate="no">YAZITAŞ</p>
       ${next.length ? `<h2 class="back-title">${T("nextTitle")}</h2>
       <ul class="back-next">${next.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+      ${issue.key === "ben" ? `<section class="back-imprint" id="kunye" aria-labelledby="kunye-h">
+        <h2 class="back-imprint-h" id="kunye-h">${T("imprintTitle")}</h2>
+        <dl class="imprint">${C.ui.imprint.map((r) => `<div><dt>${esc(L(r.k))}</dt><dd>${esc(L(r.v))}</dd></div>`).join("")}</dl>
+        <p class="imprint-hint">${T("footer")} ${T("footerHint")}</p>
+      </section>` : ""}
       <h2 class="back-shelf-h">${D("shelf")}</h2>
       ${shelf(issue, "shelf shelf--back")}
       <p class="back-line"><a class="back-desk" href="${home(lang)}" data-desk>${icon("arrowL", "px")}<span>${lang === "tr" ? "Masaya dön" : "Back to the desk"}</span></a></p>
@@ -603,7 +546,7 @@ ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + i
 <link rel="preload" href="/assets/img/${coverImage[key]}" as="image" type="image/webp">
 </head>
 <body>
-<a class="skip" href="#icindekiler">${T("skip")}</a>
+<a class="skip" href="#main">${T("skip")}</a>
 
 <header class="topbar">
   <a class="desk-link" href="${home(lang)}" data-desk aria-label="${D("backLabel")}">${icon("arrowL", "px")}<span>${D("back")}</span></a>
@@ -690,7 +633,7 @@ ${headCommon(L(C.meta.title), L(C.meta.description), url, { tr: SITE + "/", en: 
   <div class="viewport" id="viewport">
     <div class="camera" id="camera">
       <div class="desk">
-        <div class="thing mug" data-prop="mug" aria-hidden="true"><div class="mug-floor"></div><div class="mug-body"></div><div class="mug-top"></div></div>
+        <div class="thing cup" data-prop="mug" aria-hidden="true"><div class="cup-saucer"></div><div class="cup-handle"></div><div class="cup-body"><div class="cup-coffee"></div></div></div>
         <div class="thing pencil" data-prop="pencil" aria-hidden="true"></div>
         <div class="thing note" data-prop="note" aria-hidden="true">${D("note")}<small>${D("noteSmall")}</small></div>
         <a class="thing cv-sheet" data-prop="cv" href="${cvHref}" download aria-label="${D("cvLabel")}">

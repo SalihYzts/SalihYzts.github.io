@@ -206,13 +206,6 @@
     if (!("animate" in Element.prototype)) { show(to); if (focusPage) focusOn(target); return; }
     // Basılı tutulan tuş: animasyonsuz geç
     if (instant) { show(to); if (focusPage) focusOn(target); return; }
-    // Hareket azaltma: çevirme yerine kısa bir geçiş
-    if (reduce.matches) {
-      show(to);
-      world.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
-      if (focusPage) focusOn(target);
-      return;
-    }
     busy = true;
     pendingTo = to;
     var far = Math.abs(to - current) > 2;
@@ -244,8 +237,9 @@
     leaf.appendChild(front); leaf.appendChild(back);
     world.appendChild(leaf);
     frame(dest);
-    var d = far ? 1100 : 900;
-    var b = breathe(d, far ? 0.9 : 0.955);
+    // Hareket azaltma açıksa (Windows'ta "Animasyon efektleri" kapalı): kısa çevirme, sahne kıpırdamaz
+    var quick = reduce.matches, d = quick ? 480 : far ? 1100 : 900;
+    var b = breathe(d, quick ? 1 : far ? 0.9 : 0.955);
     var anim = leaf.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(" + (forward ? -180 : 180) + "deg)" }], { duration: d, easing: "cubic-bezier(.62,.04,.3,1)" });
     var s1 = front.querySelector(".leaf-shade").animate([{ opacity: 0 }, { opacity: 0.85 }], { duration: d, easing: "ease-in" });
     var s2 = back.querySelector(".leaf-shade").animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: d, easing: "ease-out" });
@@ -263,8 +257,8 @@
     var front = face("leaf-front", forward ? current : to), back = face("leaf-back", null);
     leaf.appendChild(front); leaf.appendChild(back);
     world.appendChild(leaf);
-    var d = view === "app" ? 620 : 800;
-    var b = breathe(d, far ? 0.9 : 0.96);
+    var quick = reduce.matches, d = quick ? 420 : view === "app" ? 620 : 800;
+    var b = breathe(d, quick ? 1 : far ? 0.9 : 0.96);
     var kf = forward
       ? [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-100deg)", opacity: 0.2 }]
       : [{ transform: "rotateY(-100deg)", opacity: 0.2 }, { transform: "rotateY(0deg)" }];
@@ -298,26 +292,65 @@
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var space = e.key === " " && !(t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName));
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); step(1, e.repeat); }
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); step(-1, e.repeat); }
+    // Aşağı / yukarı: sayfa kayabiliyorsa önce kayar, sonuna gelince çevrilir
+    else if (e.key === "ArrowDown" || (space && !e.shiftKey)) { e.preventDefault(); if (!nudge(1)) step(1, e.repeat); }
+    else if (e.key === "ArrowUp" || (space && e.shiftKey)) { e.preventDefault(); if (!nudge(-1)) step(-1, e.repeat); }
     else if (e.key === "Home") { e.preventDefault(); go(1); }
     else if (e.key === "End") { e.preventDefault(); go(total); }
   });
-  // Trackpad: yatay kaydırma sayfa çevirir
-  var wheelLock = 0;
+  // Görünen sayfalardan biri o yönde hâlâ kayabiliyorsa onu döndürür (önce sayfa kayar, sonra çevrilir)
+  function scroller(dir) {
+    var hit = null;
+    spreadOf(current).forEach(function (n) {
+      var p = pages[n - 1], el = view === "app" ? p : p && p.querySelector(".page-inner");
+      if (!el || hit || el.scrollHeight <= el.clientHeight + 2) return;
+      if (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2) hit = el;
+    });
+    return hit;
+  }
+  function nudge(dir) {
+    var el = scroller(dir);
+    if (!el) return false;
+    el.scrollBy({ top: dir * el.clientHeight * 0.8, behavior: reduce.matches ? "auto" : "smooth" });
+    return true;
+  }
+  // Fare tekerleği ve trackpad: aşağı/yukarı ya da sağa/sola kaydırma sayfa çevirir.
+  // Bir kaydırma hareketi (araları 220 ms'den kısa olaylar) en çok bir sayfa çevirir.
+  var gestureAt = 0, turned = false, scrolledAt = 0;
+  book.addEventListener("scroll", function () { scrolledAt = Date.now(); }, { capture: true, passive: true });
   book.addEventListener("wheel", function (e) {
-    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.2 || Math.abs(e.deltaX) < 18) return;
+    if (e.ctrlKey) return; // yakınlaştırma
+    var horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2;
+    var d = horiz ? e.deltaX : e.deltaY;
+    var now = Date.now();
+    if (now - gestureAt > 220) turned = false;
+    gestureAt = now;
+    if (Math.abs(d) < (horiz ? 14 : 2)) return;
+    var dir = d > 0 ? 1 : -1;
+    if (!horiz && scroller(dir)) return; // sayfanın kendisi kayar
     e.preventDefault();
-    if (Date.now() < wheelLock) return;
-    wheelLock = Date.now() + 600;
-    step(e.deltaX > 0 ? 1 : -1);
+    // Sayfanın sonuna yeni gelindiyse aynı hareket hemen çevirmesin
+    if (turned || now - scrolledAt < 300) return;
+    turned = true;
+    step(dir);
   }, { passive: false });
-  // Dokunmatik: yatay kaydırma sayfa çevirir, dikey kaydırma sayfanın içinde kalır
-  var sx = 0, sy = 0, st = 0;
-  book.addEventListener("touchstart", function (e) { var p = e.changedTouches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); }, { passive: true });
+  // Dokunmatik: yatay kaydırma sayfa çevirir; dikey kaydırma önce sayfayı kaydırır,
+  // sayfanın sonundayken yukarı (başındayken aşağı) kaydırma sayfayı çevirir
+  var sx = 0, sy = 0, st = 0, atEnd = false, atTop = false;
+  book.addEventListener("touchstart", function (e) {
+    var p = e.changedTouches[0]; sx = p.clientX; sy = p.clientY; st = Date.now();
+    atEnd = !scroller(1); atTop = !scroller(-1);
+  }, { passive: true });
   book.addEventListener("touchend", function (e) {
-    var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 900) step(dx < 0 ? 1 : -1);
+    var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy, quick = Date.now() - st < 900;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && quick) step(dx < 0 ? 1 : -1);
+    else if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.4 && quick) {
+      if (dy < 0 && atEnd) step(1);
+      else if (dy > 0 && atTop) step(-1);
+    }
   }, { passive: true });
 
   // Sayfa içi bağlantılar: ilgili sayfayı çevirerek aç
