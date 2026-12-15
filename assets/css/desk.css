@@ -136,3 +136,5 @@
 /* Alçak pencerede kapak ekrandan dar: logo ve başlık ekrana değil kapağa göre ölçülür */
 .app .mag .masthead-word { font-size: calc(var(--pw) * .15); }
 .app .mag .cover-title { font-size: calc(var(--pw) * .084); }
+/* Kod masayı kurana kadar nesneler üst üste görünmesin */
+.reader.is-desk:not([data-view]) .camera { visibility: hidden; }

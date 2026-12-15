@@ -953,3 +953,6 @@ html[data-issue="yazilim"] { --issue: var(--blue); }
   .app .cover--ben .cover-title { font-size: 46px; }
   .app .cover--ben .sticker { width: 86px; }
 }
+
+/* Yerleşimi kod kurar: kod inene kadar sayfalar ezik görünmesin. İnmezse (onerror) akış görünümüne dönülür. */
+.reader:not([data-view]) .world { visibility: hidden; }

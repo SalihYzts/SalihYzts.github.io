@@ -547,6 +547,7 @@ function site(lang) {
 <head>
 ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + issueUrl("tr", key), en: SITE + issueUrl("en", key) }, `og-${key}-${lang}.jpg`, `${lang === "tr" ? "YAZITAŞ dergisinin" : "YAZITAŞ magazine,"} ${D("issueWord")} ${issue.n}: ${L(issue.name)}`)}
 <link rel="preload" href="/assets/img/${coverImage[key]}" as="image" type="image/webp">
+<script src="/assets/js/site.js" defer fetchpriority="high" onerror="document.documentElement.classList.remove('reader','print','app')"></script>
 </head>
 <body>
 <a class="skip" href="#main">${T("skip")}</a>
@@ -581,7 +582,6 @@ ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + i
     toastSecret: L(C.ui.toastSecret),
     page: L(C.ui.pageWord), of: L(C.ui.ofWord),
   })}</script>
-<script src="/assets/js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -639,6 +639,7 @@ ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + i
 <head>
 ${headCommon(L(C.desk.title), L(C.desk.description), url, { tr: SITE + deskUrl("tr"), en: SITE + deskUrl("en") }, `og-${lang}.jpg`, lang === "tr" ? "Ahşap bir masada YAZITAŞ dergisinin üç sayısı: Ben, Oyun ve Yazılım" : "Three issues of YAZITAŞ magazine on a wooden desk: About me, Games and Software")}
 <link rel="stylesheet" href="/assets/css/desk.css">
+<script src="/assets/js/desk.js" defer fetchpriority="high" onerror="document.documentElement.classList.remove('reader','print','app')"></script>
 <script type="speculationrules">${JSON.stringify({ prerender: [{ source: "document", where: { selector_matches: ".mag" }, eagerness: "moderate" }] })}</script>
 </head>
 <body class="desk-body">
@@ -665,7 +666,6 @@ ${headCommon(L(C.desk.title), L(C.desk.description), url, { tr: SITE + deskUrl("
   <a class="desk-home" href="${home(lang)}">${icon("arrowL", "px")}<span>${D("home")}</span></a>
   <a class="desk-lang" href="${deskUrl(other)}" hreflang="${other}" lang="${other}" aria-label="${T("langSwitch")}">${T("langSwitchShort")}</a>
 </main>
-<script src="/assets/js/desk.js"></script>
 </body>
 </html>
 `;
