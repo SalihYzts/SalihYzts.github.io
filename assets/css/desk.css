@@ -127,5 +127,12 @@
 }
 .desk-lang:hover { background: rgb(40 28 20 / .85); }
 .desk-lang:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.desk-home { position: absolute; left: 14px; top: 14px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; background: rgb(20 14 10 / .75); color: #f3e9dc; font-weight: 700; text-decoration: none; }
+.desk-home .px { width: 16px; height: 16px; }
+.desk-home:hover { background: rgb(40 28 20 / .9); }
+.desk-home:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 /* Telefonda masa dar: not kâğıdı kalkar, yerinde CV durur (dergilerin altında kalmasın) */
 .app .note { display: none; }
+/* Alçak pencerede kapak ekrandan dar: logo ve başlık ekrana değil kapağa göre ölçülür */
+.app .mag .masthead-word { font-size: calc(var(--pw) * .15); }
+.app .mag .cover-title { font-size: calc(var(--pw) * .084); }

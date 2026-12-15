@@ -345,7 +345,7 @@
       "id": "last-dawn",
       "track": "game",
       "tier": "card",
-      "hidden": false,
+      "hidden": true,
       "title": "LAST DAWN",
       "subtitle": {
         "tr": "",
@@ -469,7 +469,7 @@
     {
       "id": "lets-cook-a-mask",
       "track": "game",
-      "tier": "compact",
+      "tier": "card",
       "hidden": false,
       "title": "Let's Cook a Mask",
       "subtitle": {
@@ -523,7 +523,8 @@
           "label": "source",
           "href": "https://github.com/SalihYzts/GGJ-2026-BUG-Ne-Yapsak-Yahu"
         }
-      ]
+      ],
+      "half": true
     },
     {
       "id": "the-rolling-pizz",
@@ -788,11 +789,11 @@
       ]
     },
     {
-      "id": "myeverythinglist",
+      "id": "myriadex",
       "track": "code",
       "tier": "featured",
       "hidden": false,
-      "title": "MyEverythingList",
+      "title": "Myriadex",
       "subtitle": {
         "tr": "",
         "en": ""
@@ -802,23 +803,23 @@
         "en": "Web app, solo developer"
       },
       "date": {
-        "tr": "Ağustos – Ekim 2026",
-        "en": "Aug – Oct 2026"
+        "tr": "Ağustos 2026'dan beri",
+        "en": "Since Aug 2026"
       },
       "pitch": {
-        "tr": "Anime, manga, dizi, film, oyun, kitap ve müziği tek yerde takip etmeni sağlayan, reklamsız bir web uygulaması. Tek başıma geliştirip 19 dilde yayına aldım.",
-        "en": "An ad-free web app for tracking anime, manga, TV, films, games, books and music in one place. I built it on my own and shipped it in 19 languages."
+        "tr": "Anime, manga, dizi, film, oyun, kitap ve müziği tek yerde takip etmeni sağlayan, reklamsız bir web uygulaması. Tek başıma geliştiriyorum, 19 dilde yayında.",
+        "en": "An ad-free web app for tracking anime, manga, TV, films, games, books and music in one place. I build it on my own, and it's live in 19 languages."
       },
       "points": {
         "tr": [
           "Anime, manga, dizi, film, oyun, kitap ve müzik: yedi tür tek bir listede. Reklam yok, ücretsiz; hesap açmadan da gezilebiliyor.",
-          "Fikirden yayına her aşamayı tek başıma üstlendim. İlk kez bu ölçekte bir ürün çıkardım.",
-          "Arayüz 19 dilde, katalog her gece kendiliğinden büyüyor."
+          "Veri 24 katalog sağlayıcısından geliyor. Biri kapanınca arama ötekilerle sürüyor.",
+          "Arayüz 19 dilde, katalog her gece kendiliğinden büyüyor. Aralık 2026'da adı, logosu ve kedisi yenilendi."
         ],
         "en": [
           "Anime, manga, TV, films, games, books and music: seven kinds in one list. No ads, free, and you can browse without an account.",
-          "I took on every stage from idea to release on my own. It's the first product I've shipped at this scale.",
-          "The interface is in 19 languages and the catalog grows by itself every night."
+          "Data comes from 24 catalog providers. If one goes down, search carries on with the others.",
+          "The interface is in 19 languages and the catalog grows by itself every night. In December 2026 it got a new name, logo and cat."
         ]
       },
       "stats": [
@@ -838,8 +839,8 @@
             "en": "Lines of TypeScript"
           },
           "v": {
-            "tr": "~58 bin",
-            "en": "~58k"
+            "tr": "~71 bin",
+            "en": "~71k"
           }
         },
         {
@@ -848,8 +849,8 @@
             "en": "Commit"
           },
           "v": {
-            "tr": "261",
-            "en": "261"
+            "tr": "286",
+            "en": "286"
           }
         },
         {
@@ -858,8 +859,8 @@
             "en": "SQL migration"
           },
           "v": {
-            "tr": "148",
-            "en": "148"
+            "tr": "152",
+            "en": "152"
           }
         },
         {
@@ -884,16 +885,35 @@
         "Tauri v2"
       ],
       "image": {
-        "src": "myeverythinglist.webp",
+        "src": "myriadex.webp",
         "w": 2000,
         "h": 1125,
         "alt": {
-          "tr": "MyEverythingList ana sayfası",
-          "en": "MyEverythingList home page"
+          "tr": "Myriadex ana sayfası: kedi logosu ve yedi türden kapaklar",
+          "en": "Myriadex home page: the cat logo and covers from seven categories"
         }
       },
       "art": null,
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "myriadex-kesfet.webp",
+          "w": 1400,
+          "h": 875,
+          "alt": {
+            "tr": "Myriadex Keşfet sayfası: film, manga ve dizi kapakları",
+            "en": "Myriadex Discover page with film, manga and TV covers"
+          }
+        },
+        {
+          "src": "myriadex-eser.webp",
+          "w": 1400,
+          "h": 875,
+          "alt": {
+            "tr": "Myriadex'te bir animenin sayfası",
+            "en": "An anime's page on Myriadex"
+          }
+        }
+      ],
       "links": [
         {
           "label": "open",
@@ -901,8 +921,8 @@
         }
       ],
       "quote": {
-        "tr": "Tek başıma geliştirip 19 dilde yayına aldım.",
-        "en": "I built it on my own and shipped it in 19 languages."
+        "tr": "Tek başıma geliştiriyorum, 19 dilde yayında.",
+        "en": "I build it on my own. It's live in 19 languages."
       }
     },
     {
@@ -1089,7 +1109,7 @@
       "id": "heren-agent",
       "track": "code",
       "tier": "card",
-      "hidden": false,
+      "hidden": true,
       "title": "Heren Agent",
       "subtitle": {
         "tr": "",
@@ -1377,7 +1397,7 @@
     {
       "id": "oyun-vitrini",
       "track": "code",
-      "tier": "compact",
+      "tier": "card",
       "hidden": false,
       "title": "Oyun Vitrini",
       "subtitle": {
@@ -1417,7 +1437,8 @@
       },
       "art": null,
       "gallery": [],
-      "links": []
+      "links": [],
+      "half": true
     },
     {
       "id": "gorevler",

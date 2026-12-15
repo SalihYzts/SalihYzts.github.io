@@ -5,11 +5,6 @@
   "use strict";
 
   var root = document.documentElement;
-  var data = {};
-  try { data = JSON.parse(document.getElementById("desk-data").textContent); } catch (e) {}
-  // Eski tek dergi adresleri (#kralin-sozu, #mektup) ilgili sayıya gider
-  var hash = location.hash.slice(1);
-  if (hash && data.legacy && data.legacy[hash]) { location.replace(data.legacy[hash] + "#" + hash); return; }
 
   var scene = document.getElementById("scene");
   var viewport = document.getElementById("viewport");
@@ -26,7 +21,8 @@
   function layout() {
     var w = innerWidth, h = innerHeight, app = w < 720 || h < 512;
     var pw, ph, cy;
-    if (app) { pw = w; ph = h - TOP; cy = TOP / 2; root.dataset.view = "app"; }
+    // Alçak ve geniş pencerede kapak ezilmesin: telefon kapağı kendi oranında kalır
+    if (app) { pw = Math.min(w, 480); ph = Math.max(h - TOP, 720); cy = TOP / 2; root.dataset.view = "app"; }
     else {
       var hh = h - BAR, spread = Math.floor(Math.min((w - 20) / 2, (hh - 20) / 1.25));
       pw = spread >= 360 ? spread : Math.floor(Math.min(w - 20, (hh - 20) / 1.25));
@@ -35,15 +31,15 @@
     }
     root.classList.toggle("app", app);
     root.classList.toggle("print", !app);
-    var ratio = ph / pw;
+    var ratio = ph / pw, stack = app && w < h;
     // Masadaki dergi genişliği (masa düzleminde piksel); telefonda üç dergi üst üste dizilir
-    var mw = app ? Math.min(w * 0.42, h * 0.86 / (2.5 * 0.88 * ratio)) : Math.min(w * 0.235, h * 0.4);
+    var mw = stack ? Math.min(w * 0.42, h * 0.86 / (2.5 * 0.88 * ratio)) : Math.min(w * 0.235, h * 0.4);
     var gap = mw * 1.2, mh = mw * ratio;
     L = {
       pw: pw, ph: ph, cx: 0, cy: cy, app: app,
-      tilt: app ? 28 : 44, k: mw / pw, t: Math.max(5, mw * 0.02),
-      homeY: app ? -h * 0.045 : h * 0.02,
-      spots: app
+      tilt: stack ? 28 : 44, k: mw / pw, t: Math.max(5, mw * 0.02),
+      homeY: stack ? -h * 0.045 : h * 0.02,
+      spots: stack
         ? [{ x: -w * 0.15, y: -mh * 0.76, r: -5 }, { x: w * 0.16, y: -mh * 0.02, r: 4, z: 4 }, { x: -w * 0.12, y: mh * 0.74, r: -3 }]
         : [{ x: -gap, y: mh * 0.06, r: -7 }, { x: 0, y: -mh * 0.1, r: 2.5 }, { x: gap, y: mh * 0.1, r: 8 }],
     };
@@ -52,7 +48,7 @@
     s.setProperty("--k", L.k); s.setProperty("--t", L.t + "px"); s.setProperty("--tilt", L.tilt + "deg");
     slots.forEach(function (el, i) { var p = L.spots[i]; el.style.cssText = "--x:" + p.x + "px;--y:" + p.y + "px;--r:" + p.r + "deg;--zb:" + (p.z || 0) + "px"; });
     // Kupa, kalem, not kâğıdı ve CV: [x, y, ölçek, açı]
-    var props = app
+    var props = stack
       ? { mug: [w * 0.31, -mh * 1.0, 0.42, 0], pencil: [w * 0.26, mh * 1.22, 0.45, -30], note: [w * 0.31, mh * 0.6, 0.48, 8], cv: [w * 0.33, mh * 0.62, 0.48, 7] }
       : { mug: [gap * 1.12, -mh * 1.02, 0.85, 0], pencil: [gap * 0.35, mh * 0.86, 0.95, -8], note: [-gap * 1.02, -mh * 0.98, 0.9, -7], cv: [-gap * 1.6, -mh * 0.5, 0.82, -10] };
     Object.keys(props).forEach(function (k) {

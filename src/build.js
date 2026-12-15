@@ -1,6 +1,7 @@
 // Statik site üretici. Bağımlılık yok.
 // Kullanım: node src/build.js
-//   index.html, en/index.html         → masa: üç sayının durduğu giriş
+//   index.html, en/index.html         → giriş: Salih kim, öne çıkan işler, deneyim (src/home.js)
+//   dergi/, en/magazine/              → masa: derginin üç sayısı
 //   ben/, oyun/, yazilim/ (+ en/about/, en/games/, en/software/) → sayılar, sayfa çevirmeli okuyucu
 //   404.html, sitemap.xml
 // Görsel dil: bir oyun ve yazılım dergisinin üç sayısı (bkz. DESIGN.md)
@@ -9,6 +10,7 @@ const path = require("path");
 const C = require("./content.js");
 const { icon } = require("./icons.js");
 const drawArt = require("./art.js");
+const homePage = require("./home.js");
 // Projeler panelden düzenlenir: data/projects.json
 const PROJECTS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "projects.json"), "utf8")).projects;
 
@@ -40,6 +42,7 @@ function barcode(seed) {
 
 // Adresler: TR kökte, EN /en/ altında
 const home = (lang) => (lang === "tr" ? "/" : "/en/");
+const deskUrl = (lang) => (lang === "tr" ? "/dergi/" : "/en/magazine/");
 const issueOf = (key) => C.issues.find((i) => i.key === key);
 const issueUrl = (lang, key) => `${home(lang)}${issueOf(key).slug[lang]}/`;
 // Bir proje hangi sayıda: oyunlar Oyun'da, yazılımlar Yazılım'da
@@ -59,7 +62,7 @@ function site(lang) {
   const ext = `<span class="sr">${T("externalHint")}</span>`;
   const extLink = (href, inner, cls = "") =>
     `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}" target="_blank" rel="noopener">${inner}${icon("ext", "px px--ext")}${ext}</a>`;
-  // Tek parça uzun adlar (MyEverythingList) büyük harfte sütuna sığmaz: daha küçük dizilir
+  // Tek parça uzun adlar  büyük harfte sütuna sığmaz: daha küçük dizilir
   const longWord = (t) => t.split(/\s+/).some((w) => w.length > 11);
   // Büyük harfe çevirmede "i" → "İ" yalnızca Türkçe adlarda olsun
   const titleLang = (t) => (/[çğıöşüÇĞİÖŞÜ]|Parsel/.test(t) ? "tr" : "en");
@@ -74,7 +77,7 @@ function site(lang) {
     return `<img${c ? ` class="${c}"` : ""} src="/assets/img/${esc(im.src)}" width="${im.w || 1200}" height="${im.h || 675}" alt="${esc(L(im.alt))}"${im.focus ? ` style="object-position:${esc(im.focus)}"` : ""}${eager ? "" : ' loading="lazy"'} decoding="async">`;
   };
   const media = (p) => (p.image ? img(p.image) : `<div class="rv-art">${art[p.art] || ""}</div>`);
-  // İç harfi büyük adlar (MyEverythingList, NeRoBoT) kendi yazımıyla kalır, büyük harfe çevrilmez
+  // İç harfi büyük adlar (NeRoBoT) kendi yazımıyla kalır, büyük harfe çevrilmez
   const keepCase = (t) => /[a-zçğıöşü][A-ZÇĞİÖŞÜ]/.test(t);
   const titleCls = (p, base) => `${base}${longWord(p.title) ? ` ${base}--long` : ""}${keepCase(p.title) ? ` ${base}--keep` : ""}`;
   const title = (p, tag, base, id) => {
@@ -147,7 +150,7 @@ function site(lang) {
         const lead = track === "code";
         const b = bandUsed ? null : band; bandUsed = true;
         add({ even: true, pages: [
-          { id: p.id, cls: `page--${lead ? "lead-a" : "feature-a"} sec--${track}`, label: esc(p.title), run, anchors: b ? [key] : [], toc: { ...tocOf(p), cover: true }, render: () => (lead ? leadA(p, b) : featureA(p, b)) },
+          { id: p.id, cls: `page--${lead ? "lead-a" : "feature-a"} sec--${track}`, label: esc(p.title), run, anchors: (b ? [key] : []).concat(p.id === "myriadex" ? ["myeverythinglist"] : []), toc: { ...tocOf(p), cover: true }, render: () => (lead ? leadA(p, b) : featureA(p, b)) },
           { id: `${p.id}-2`, cls: `page--${lead ? "lead-b" : "feature-b"} sec--${track}`, label: `${esc(p.title)} (2)`, run, render: () => (lead ? leadB(p) : featureB(p)) },
         ] });
         if ((p.pages || []).length) add({ pages: extra(p) });
@@ -215,10 +218,10 @@ function site(lang) {
     const art = {
       ben: "",
       oyun: `<img class="cover-art" src="/assets/img/kralin-sozu-gate_view.webp" width="1200" height="675" alt="${isStatic ? "" : T("coverAlt")}" fetchpriority="high">`,
-      yazilim: `<span class="cover-screen"><img src="/assets/img/myeverythinglist.webp" width="2000" height="1125" alt="${isStatic ? "" : esc(lang === "tr" ? "MyEverythingList'in ana sayfası" : "MyEverythingList's home page")}" fetchpriority="high"></span>`,
+      yazilim: `<span class="cover-screen"><img src="/assets/img/myriadex.webp" width="2000" height="1125" alt="${isStatic ? "" : esc(lang === "tr" ? "Myriadex'in ana sayfası" : "Myriadex's home page")}" fetchpriority="high"></span>`,
     }[issue.key];
-    const photo = issue.key === "ben" ? `<span class="cover-photo"><img src="/assets/img/salih.webp" width="480" height="480" alt="${isStatic ? "" : T("photoAlt")}" fetchpriority="high"><span class="cover-tape" aria-hidden="true"></span><span class="cover-photo-cap" aria-hidden="true">Çanakkale, 2026</span></span>` : "";
-    const storyHref = { ben: "#editor", oyun: "#kralin-sozu", yazilim: "#myeverythinglist" }[issue.key];
+    const photo = issue.key === "ben" ? `<span class="cover-photo"><img src="/assets/img/tilki.webp" width="480" height="480" alt="${isStatic ? "" : T("photoAlt")}" fetchpriority="high"><span class="cover-tape" aria-hidden="true"></span><span class="cover-photo-cap" aria-hidden="true">Çanakkale, 2026</span></span>` : "";
+    const storyHref = { ben: "#editor", oyun: "#kralin-sozu", yazilim: "#myriadex" }[issue.key];
     return `
       ${art}
       <div class="cover-inner">
@@ -247,7 +250,7 @@ function site(lang) {
       <dl class="editor-nums">${e.numbers.map((n) => `<div><dt>${esc(L(n.k))}</dt><dd>${esc(L(n.v))}</dd></div>`).join("")}</dl>` : "";
     const ben = issue.key === "ben";
     return `
-      <img class="editor-photo" src="/assets/img/salih.webp" width="480" height="480" alt="${T("photoAlt")}" loading="lazy" decoding="async">
+      <img class="editor-photo" src="/assets/img/tilki.webp" width="480" height="480" alt="${T("photoAlt")}" loading="lazy" decoding="async">
       <h2 class="editor-title">${esc(L(e.title))}</h2>
       <div class="editor-text">${L(e.letter).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
       <p class="editor-sign">${T("editorSign")}</p>
@@ -471,7 +474,7 @@ function site(lang) {
       </section>` : ""}
       <h2 class="back-shelf-h">${D("shelf")}</h2>
       ${shelf(issue, "shelf shelf--back")}
-      <p class="back-line"><a class="back-desk" href="${home(lang)}" data-desk>${icon("arrowL", "px")}<span>${lang === "tr" ? "Masaya dön" : "Back to the desk"}</span></a></p>
+      <p class="back-line"><a class="back-desk" href="${deskUrl(lang)}" data-desk>${icon("arrowL", "px")}<span>${lang === "tr" ? "Masaya dön" : "Back to the desk"}</span></a></p>
       <div class="back-bottom">
         <p class="back-price">${T("price")}</p>
         <div class="barcode barcode--back" aria-hidden="true">${barcode(26 + issue.n)}<span>${D("issueWord")} ${issue.n} · ${T("issueDate")}</span></div>
@@ -521,7 +524,7 @@ function site(lang) {
   })();
 </script>`;
 
-  const coverImage = { ben: "salih.webp", oyun: "kralin-sozu-gate_view.webp", yazilim: "myeverythinglist.webp" };
+  const coverImage = { ben: "tilki.webp", oyun: "kralin-sozu-gate_view.webp", yazilim: "myriadex.webp" };
 
   // ---------- Sayı: sayfa çevirmeli okuyucu ----------
   function issueHtml(key) {
@@ -549,7 +552,7 @@ ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + i
 <a class="skip" href="#main">${T("skip")}</a>
 
 <header class="topbar">
-  <a class="desk-link" href="${home(lang)}" data-desk aria-label="${D("backLabel")}">${icon("arrowL", "px")}<span>${D("back")}</span></a>
+  <a class="desk-link" href="${deskUrl(lang)}" data-desk aria-label="${D("backLabel")}">${icon("arrowL", "px")}<span>${D("back")}</span></a>
   <nav class="topnav issues-nav" aria-label="${lang === "tr" ? "Sayılar" : "Issues"}">
     <ul>${C.issues.map((i) => `<li><a href="${issueUrl(lang, i.key)}"${i.key === key ? ' aria-current="page"' : ""}><span class="in-n" aria-hidden="true">${i.n}</span><span class="in-name">${esc(L(i.name))}</span></a></li>`).join("")}</ul>
   </nav>
@@ -584,16 +587,23 @@ ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + i
 `;
   }
 
-  // ---------- Masa: üç sayı masada durur, tıklanan sayıya kamera yaklaşır ----------
-  function deskHtml() {
-    current = null;
+  // Eski tek dergi adresleri (#kralin-sozu, #mektup...) ilgili sayıya yönlenir
+  function legacyMap() {
+    const legacy = {};
+    for (const i of C.issues) for (const id of Object.keys(plans[i.key].pageOf)) if (!(id in legacy) && !["kapak", "arka-kapak", "icindekiler", "editor"].includes(id)) legacy[id] = issueUrl(lang, i.key);
+    legacy.icindekiler = issueUrl(lang, "ben"); legacy.editor = issueUrl(lang, "ben"); legacy.kunye = issueUrl(lang, "ben");
+    legacy.oyun = issueUrl(lang, "oyun"); legacy.yazilim = issueUrl(lang, "yazilim");
+    return legacy;
+  }
+
+  // ---------- Giriş ----------
+  function homeHtml() {
     const url = SITE + home(lang);
     const jsonld = {
       "@context": "https://schema.org",
       "@type": "Person",
       name: "Salih Yazıtaş",
       url,
-      image: SITE + "/assets/img/salih.webp",
       jobTitle: lang === "tr" ? "Oyun ve yazılım geliştirici" : "Game & software developer",
       email: "mailto:" + C.links.email,
       address: { "@type": "PostalAddress", addressLocality: "Çanakkale", addressCountry: "TR" },
@@ -602,11 +612,16 @@ ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + i
       sameAs: [C.links.github, C.links.linkedin, C.links.itch],
       knowsAbout: ["Unity", "C#", "TypeScript", "React", "Python", "FastAPI", "Supabase", "Electron", "Tauri", "Go"],
     };
-    // Eski tek dergi adresleri (#kralin-sozu, #mektup...) ilgili sayıya yönlenir
-    const legacy = {};
-    for (const i of C.issues) for (const id of Object.keys(plans[i.key].pageOf)) if (!(id in legacy) && !["kapak", "arka-kapak", "icindekiler", "editor"].includes(id)) legacy[id] = issueUrl(lang, i.key);
-    legacy.icindekiler = issueUrl(lang, "ben"); legacy.editor = issueUrl(lang, "ben"); legacy.kunye = issueUrl(lang, "ben");
-    legacy.oyun = issueUrl(lang, "oyun"); legacy.yazilim = issueUrl(lang, "yazilim");
+    return homePage({
+      lang, L, esc, icon, brand, projects: PROJECTS, issueUrl, deskUrl, homeUrl: home, cvHref, jsonld, legacy: legacyMap(),
+      head: headCommon(L(C.meta.title), L(C.meta.description), url, { tr: SITE + "/", en: SITE + "/en/" }, `og-giris-${lang}.jpg`, lang === "tr" ? "Salih Yazıtaş: oyun ve yazılım geliştirici. Yanında Myriadex'in ekranı ve üstünde oturan piksel bir tilki" : "Salih Yazıtaş, game and software developer, next to a Myriadex screenshot with a pixel fox sitting on it"),
+    });
+  }
+
+  // ---------- Masa: üç sayı masada durur, tıklanan sayıya kamera yaklaşır ----------
+  function deskHtml() {
+    current = null;
+    const url = SITE + deskUrl(lang);
     // Başlangıç yerleşimi (JS kapalıyken de masa dağınık dursun; JS ekrana göre yeniden hesaplar)
     const spots = [{ x: -330, y: 20, r: -7 }, { x: 0, y: -28, r: 2.5 }, { x: 330, y: 28, r: 8 }];
     const mags = C.issues.map((i, n) => `
@@ -622,10 +637,9 @@ ${headCommon(L(issue.meta.title), L(issue.meta.description), url, { tr: SITE + i
     return `<!doctype html>
 <html lang="${lang}" data-theme="light" class="is-desk">
 <head>
-${headCommon(L(C.meta.title), L(C.meta.description), url, { tr: SITE + "/", en: SITE + "/en/" }, `og-${lang}.jpg`, lang === "tr" ? "Ahşap bir masada YAZITAŞ dergisinin üç sayısı: Ben, Oyun ve Yazılım" : "Three issues of YAZITAŞ magazine on a wooden desk: About me, Games and Software")}
+${headCommon(L(C.desk.title), L(C.desk.description), url, { tr: SITE + deskUrl("tr"), en: SITE + deskUrl("en") }, `og-${lang}.jpg`, lang === "tr" ? "Ahşap bir masada YAZITAŞ dergisinin üç sayısı: Ben, Oyun ve Yazılım" : "Three issues of YAZITAŞ magazine on a wooden desk: About me, Games and Software")}
 <link rel="stylesheet" href="/assets/css/desk.css">
 <script type="speculationrules">${JSON.stringify({ prerender: [{ source: "document", where: { selector_matches: ".mag" }, eagerness: "moderate" }] })}</script>
-<script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body class="desk-body">
 <main class="scene" id="scene">
@@ -648,16 +662,16 @@ ${headCommon(L(C.meta.title), L(C.meta.description), url, { tr: SITE + "/", en: 
   <div class="light" aria-hidden="true"></div>
   <div class="dim" id="dim" aria-hidden="true"></div>
   <p class="hint" aria-hidden="true"><span class="only-hover">${D("hint")}</span><span class="only-touch">${D("hintTouch")}</span></p>
-  <a class="desk-lang" href="${home(other)}" hreflang="${other}" lang="${other}" aria-label="${T("langSwitch")}">${T("langSwitchShort")}</a>
+  <a class="desk-home" href="${home(lang)}">${icon("arrowL", "px")}<span>${D("home")}</span></a>
+  <a class="desk-lang" href="${deskUrl(other)}" hreflang="${other}" lang="${other}" aria-label="${T("langSwitch")}">${T("langSwitchShort")}</a>
 </main>
-<script id="desk-data" type="application/json">${JSON.stringify({ legacy })}</script>
 <script src="/assets/js/desk.js"></script>
 </body>
 </html>
 `;
   }
 
-  return { issueHtml, deskHtml, plans };
+  return { issueHtml, deskHtml, homeHtml, plans };
 }
 
 function notFound() {
@@ -678,9 +692,9 @@ function notFound() {
 <main class="lost">
   <p class="lost-code">404</p>
   <h1 class="lost-title">Bu sayfa baskıdan çıkmamış</h1>
-  <p class="lost-text">Aradığın sayfa masadaki sayıların hiçbirinde yok. Masaya dönüp oradan devam edebilirsin.</p>
-  <p class="lost-text" lang="en">This page didn't make it into any issue. Head back to the desk.</p>
-  <p class="rv-links"><a class="btn btn--solid" href="/">Masaya dön</a> <a class="btn" href="/en/" lang="en">The desk (English)</a></p>
+  <p class="lost-text">Aradığın sayfa yok. Ana sayfaya dönüp oradan devam edebilirsin.</p>
+  <p class="lost-text" lang="en">This page doesn't exist. Head back to the home page.</p>
+  <p class="rv-links"><a class="btn btn--solid" href="/">Ana sayfaya dön</a> <a class="btn" href="/en/" lang="en">Home (English)</a></p>
   <p class="rv-links">${links}</p>
 </main>
 </body>
@@ -695,7 +709,10 @@ for (const lang of ["tr", "en"]) {
   const s = site(lang);
   const dir = path.join(ROOT, lang === "tr" ? "" : "en");
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), s.deskHtml());
+  fs.writeFileSync(path.join(dir, "index.html"), s.homeHtml());
+  const desk = path.join(ROOT, deskUrl(lang));
+  fs.mkdirSync(desk, { recursive: true });
+  fs.writeFileSync(path.join(desk, "index.html"), s.deskHtml());
   for (const i of C.issues) {
     const d = path.join(ROOT, issueUrl(lang, i.key));
     fs.mkdirSync(d, { recursive: true });
@@ -703,6 +720,7 @@ for (const lang of ["tr", "en"]) {
     console.log(`${issueUrl(lang, i.key)}: ${s.plans[i.key].pages.length} sayfa`);
   }
 }
+urls.push({ tr: deskUrl("tr"), en: deskUrl("en") });
 for (const key of [null, ...C.issues.map((i) => i.key)]) {
   const tr = key ? issueUrl("tr", key) : "/", en = key ? issueUrl("en", key) : "/en/";
   urls.push({ tr, en });
@@ -719,4 +737,4 @@ ${urls.flatMap((u) => [u.tr, u.en].map((loc) => `  <url>
 `;
 fs.writeFileSync(path.join(ROOT, "404.html"), notFound());
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap);
-console.log("Oluşturuldu: masa (index.html, en/index.html), 3 sayı × 2 dil, 404.html, sitemap.xml");
+console.log("Oluşturuldu: giriş, masa, 3 sayı × 2 dil, 404.html, sitemap.xml");

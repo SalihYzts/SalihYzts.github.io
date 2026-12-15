@@ -31,4 +31,6 @@ Salih Yazıtaş'ın kişisel portfolyosu. Salih, Çanakkale Onsekiz Mart Üniver
 ## Marka taahhütleri
 
 - Görsel dünya: "YAZITAŞ" adlı bir oyun ve yazılım dergisinin sayısı (bkz. DESIGN.md). Kullanıcı bu yönü üç seçenek arasından seçti (17 Kasım 2026).
+- Giriş sayfası doğrudan Salih'i anlatır: ad, ne yaptığı, şu anki işi, CV ve iletişim ilk ekrandadır. Masa ve dergi girişten ayrıldı, `/dergi/` adresinde isteğe bağlıdır (kullanıcının isteği, 15 Aralık 2026).
+- Salih'in fotoğrafı sitede kullanılmaz; yerine piksel tilkiler var. En önemli proje Myriadex'tir (eski adı MyEverythingList), Kralın Sözü girişte diğer oyunlarla aynı boydadır (kullanıcının isteği, 15 Aralık 2026).
 - Eski Oyun/Yazılım mod düğmesi kullanıcının isteğiyle kaldırıldı; bütün projeler tek akışta.

@@ -1,11 +1,12 @@
 # DESIGN.md · YAZITAŞ, oyun ve yazılım dergisi
 
-Site, Salih Yazıtaş'ın soyadını taşıyan bir derginin üç sayısıdır. Ziyaretçi bir portfolyoyu taramaz; masadan bir sayı alıp okur.
+Site, Salih'i ilk ekranda tanıtan bir giriş sayfası ve onun soyadını taşıyan bir derginin üç sayısıdır. Girişte kim olduğu ve işleri okunur; isteyen masadan bir sayı alıp ayrıntıya iner.
 
-- **Masa** (`/`, `/en/`): ahşap bir masada üç dergi, tabağıyla bir fincan (üstten, düz), kalem, not kâğıdı ve basılı CV. Dergiye tıklanınca kamera yaklaşır; dergi okuyucudaki kapağın tam yerine oturunca o sayının sayfası açılır.
+- **Giriş** (`/`, `/en/`, `src/home.js`, `assets/css/home.css`): tek sayfa, dikey kayar. İlk ekran sarı zeminde Salih'in kendisi (ad, ne yaptığı, CV, e-posta, dört kısa bilgi) ve yanında Myriadex'in ekranı; sonra Myriadex'in kendi renkleriyle bölümü, diğer yazılımlar, oyunlar, deneyim, beceriler, dergiye geçiş ve iletişim. Renk ve yazı tipi dergiyle ortaktır; metinler dergideki verilerden gelir. Eski `/#kralin-sozu` adresleri ilgili sayıya yönlenir. Piksel tilkiler (`assets/img/tilki-*.png`) süs olarak: çubukta yüz, Myriadex'in üstünde oturan, deneyim çizgisinde yürüyen, iletişimde uyuyan; derginin Ben sayısında fotoğrafın yerinde dolunaylı tilki (`tilki.webp`). Hareket azaltma açıkken dururlar.
+- **Masa** (`/dergi/`, `/en/magazine/`): ahşap bir masada üç dergi, tabağıyla bir fincan (üstten, düz), kalem, not kâğıdı ve basılı CV. Dergiye tıklanınca kamera yaklaşır; dergi okuyucudaki kapağın tam yerine oturunca o sayının sayfası açılır.
 - **Sayı 1 · Ben** (`/ben/`, `/en/about/`, 6 sayfa, sarı): editörden ve alet çantası, iş dosyası (Petra Cafe, Stoneograph, Volpen), okul, topluluk ve rozetler, okur mektupları; künye arka kapakta.
 - **Sayı 2 · Oyun** (`/oyun/`, `/en/games/`, 8 sayfa, kırmızı): Kralın Sözü üç sayfa (açılım ve "Oyunun içi"), ikişer oyunluk iki sayfa, kısa kısa.
-- **Sayı 3 · Yazılım** (`/yazilim/`, `/en/software/`, 8 sayfa, mavi): MyEverythingList açılımı, ikişer projelik üç sayfa (NeRoBoT ve RaiPy, Heren Agent ve Parsel, kafe işleri), kısa kısa.
+- **Sayı 3 · Yazılım** (`/yazilim/`, `/en/software/`, 8 sayfa, mavi): Myriadex açılımı, ikişer projelik üç sayfa (NeRoBoT ve RaiPy, Parsel ve kafe işleri), kısa kısa.
 
 Kullanıcının isteği: sayfa az olsun, her şey net okunsun. İkili sayfada bir projenin en çok iki maddesi, kısa kısada yalnızca ilk cümlesi görünür; içindekiler sayfası yok (sayfa listesi alttaki çubukta).
 
@@ -74,14 +75,14 @@ Tek aile: **Archivo** (değişken; genişlik 62–125, ağırlık 100–900). Ki
 | Logo (masthead) | 125% | 900 | `clamp(2.75rem, 15.4vw, 13.5rem)`, satır yüksekliği .78, harf aralığı -0.045em |
 | Bölüm açılışı (Oyun, Yazılım) | 125% | 900 | `--fs-open`, en çok 6rem |
 | Sayfa başlığı (h2) | 112% | 900 | `--fs-h2` |
-| İnceleme başlığı | 112% | 900, büyük harf | `--fs-h3`; öne çıkanlarda 4.5rem'e kadar. Tek parça uzun adlar (MyEverythingList) normal genişlikte ve daha küçük dizilir |
+| İnceleme başlığı | 112% | 900, büyük harf | `--fs-h3`; öne çıkanlarda 4.5rem'e kadar. Tek parça uzun adlar (Myriadex) normal genişlikte ve daha küçük dizilir |
 | Spot (deck) | 78% | 600 | `--fs-deck` |
 | Gövde | 100% | 400 | 17px / 1.6, en çok 64ch |
 | Etiket, künye, sayfa numarası | 78% | 700 | 13–15px |
 
 - Türkçe büyük harf dönüşümü için başlıklara `lang` verilir. Türkçe adlar `tr` (İ), İngilizce adlar `en` alır.
 - Damla harf yalnızca öne çıkan açılımlarda ve editör yazısında. İkili sayfalarda metin, bölüm renginde kalın ilk dört kelimeyle (run-in) başlar.
-- Büyük-küçük harf karışık adlar (MyEverythingList, NeRoBoT) büyük harfe çevrilmez (`--keep`).
+- Büyük-küçük harf karışık adlar (Myriadex, NeRoBoT) büyük harfe çevrilmez (`--keep`).
 - Çekme alıntı (pull quote): bölüm rengi sol çizgi, 112% / 850, tırnaklar bölüm renginde. Yalnızca projenin kendi metninden ya da oyunun içinden alıntı.
 
 ## Boşluk ve ızgara
@@ -122,7 +123,7 @@ Tek aile: **Archivo** (değişken; genişlik 62–125, ağırlık 100–900). Ki
 - **Rehber tablosu:** Mürekkep başlık satırı, zebra satırlar, alan adları mavi. 640px altında her satır etiketli bloklara dönüşür.
 - **İkili sayfa:** İki proje üst üste; solda 4:3 görsel, sağda başlık, tür ve tarih, spot, run-in metin, rakamlar, teknolojiler, bağlantılar. Tek kalan proje, altındaki kısa kısa satırlarıyla sayfayı paylaşır; bu satırlarda tanıtımın yalnızca ilk cümlesi durur.
 - **Okur mektupları:** Büyük e-posta bağlantısı (telefonda @ öncesinden bölünür), kopyala düğmesi, iki büyük CV kartı (sayfanın dilindeki sarı), kesik çizgili "okur kuponu" (konu satırı hazır üç e-posta bağlantısı), marka ikonlu sosyal bağlantılar (simple-icons, CC0).
-- **Arka kapak:** Üst yarıda LAST DAWN görseli, "Gelecek sayıda" listesi, fiyat etiketi ve barkod.
+- **Arka kapak:** Üst yarıda sayı numarası, Oyun sayısında "Gelecek sayıda" listesi, fiyat etiketi ve barkod.
 - **Düğmeler:** 2px mürekkep kenarlı, 6px yarıçap, en az 46px yükseklik. Dolu olanı bölüm renginde. Üzerine gelince 2px yükselir; basınca iner. Odak: 3px bölüm rengi dış çizgi.
 - **Bildirim:** Sarı, ortada altta, 4 saniye, `role="status"`.
 

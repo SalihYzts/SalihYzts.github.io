@@ -12,10 +12,8 @@ const links = {
   kralinRepo: "https://github.com/SalihYzts/kralin-sozu",
   mel: "https://liste-programi.yazitassalih0.workers.dev/",
   volpen: "https://salihyzts.github.io/VolpenWeb/",
-  lastDawn: "https://salihyzts.github.io/Last-Down-WEB/",
   rollingPizz: "https://tce81.itch.io/the-rolling-pizz",
   nerobot: "https://github.com/SalihYzts/NeRoBoT",
-  heren: "https://github.com/SalihYzts/heren-agent",
   pati: "https://github.com/SalihYzts/pati-rotasi",
   gdd: "https://github.com/SalihYzts/gdd-creator",
   turkos: "https://github.com/SalihYzts/TurkOS",
@@ -58,7 +56,7 @@ const ui = {
     ],
   },
   editorSign: { tr: "Salih Yazıtaş, genel yayın yönetmeni", en: "Salih Yazıtaş, editor-in-chief" },
-  photoAlt: { tr: "Salih Yazıtaş'ın fotoğrafı", en: "Photo of Salih Yazıtaş" },
+  photoAlt: { tr: "Dolunayın önünde oturan piksel tilki", en: "A pixel fox sitting in front of the full moon" },
 
   // Bölümler
   secGame: { tr: "Oyun", en: "Games" },
@@ -114,8 +112,8 @@ const ui = {
   ],
   nextTitle: { tr: "Gelecek sayıda", en: "Next issue" },
   next: {
-    tr: ["LAST DAWN: gündüz yağma, gece savunma", "Under the Counter: Steam Next Fest demosu yolda"],
-    en: ["LAST DAWN: scavenge by day, defend by night", "Under the Counter: a Steam Next Fest demo on the way"],
+    tr: ["Under the Counter: Steam Next Fest demosu yolda"],
+    en: ["Under the Counter: a Steam Next Fest demo on the way"],
   },
   footer: { tr: "Bu dergi elle dizildi: çerçeve yok, izleyici yok.", en: "Hand-set: no framework, no trackers." },
   footerHint: { tr: "Gizli rozet için: ↑ ↑ ↓ ↓ ← → ← → B A", en: "For the hidden badge: ↑ ↑ ↓ ↓ ← → ← → B A" },
@@ -166,18 +164,14 @@ const ui = {
 const meta = {
   title: { tr: "Salih Yazıtaş · Oyun ve Yazılım Geliştirici", en: "Salih Yazıtaş · Game & Software Developer" },
   description: {
-    tr: "Salih Yazıtaş: oyun ve yazılım geliştirici. Unity oyunları (Kralın Sözü, Under the Counter), 19 dilde yayındaki MyEverythingList, açık kaynak NeRoBoT ve RaiPy. Volpen'in kurucusu.",
-    en: "Salih Yazıtaş: game and software developer. Unity games (Kralın Sözü, Under the Counter), MyEverythingList live in 19 languages, open-source NeRoBoT and RaiPy. Founder of Volpen.",
-  },
-  ogAlt: {
-    tr: "YAZITAŞ dergisinin kapağı: Kralın Sözü'nün karlı kapısı üstünde kırmızı logo, Salih Yazıtaş adı ve sarı rakamlar",
-    en: "Cover of YAZITAŞ magazine: a red masthead over the snowy gate of Kralın Sözü, Salih Yazıtaş's name and yellow numbers",
+    tr: "Salih Yazıtaş: oyun ve yazılım geliştirici. 19 dilde yayındaki Myriadex, Unity oyunları, açık kaynak NeRoBoT ve kafe otomasyonları. Volpen'in kurucusu.",
+    en: "Salih Yazıtaş: game and software developer. Myriadex, live in 19 languages, Unity games, open-source NeRoBoT and cafe automation. Founder of Volpen.",
   },
 };
 
 // Kapaktaki başlıklar (gerçek rakamlar, cv-data.js'den)
 const coverLines = [
-  { big: "19", text: { tr: "dilde yayında: MyEverythingList", en: "languages live: MyEverythingList" }, href: "#myeverythinglist" },
+  { big: "19", text: { tr: "dilde yayında: Myriadex", en: "languages live: Myriadex" }, href: "#myriadex" },
   { big: "614", text: { tr: "testli yapay zekâ motoru: RaiPy", en: "tests behind an AI engine: RaiPy" }, href: "#raipy" },
   { big: { tr: "1,6 ms", en: "1.6 ms" }, text: { tr: "kare süresi, RTX 4060'ta", en: "per frame on an RTX 4060" }, href: "#kralin-sozu" },
 ];
@@ -216,8 +210,8 @@ const quests = [
     status: "active", title: { tr: "Kurucu ve yazılım geliştirici", en: "Founder & software developer" },
     org: "Volpen", date: { tr: "2025'ten beri", en: "Since 2025" },
     goals: {
-      tr: ["Ekibi kurdum: Velox (PC oyun), Lagopus (yazılım), Zerda (mobil oyun)", "Ekibin oyunlarının kodunu yazdım", "MyEverythingList'i tek başıma geliştirdim", "Tanıtım sitesini çerçevesiz yaptım"],
-      en: ["Founded the studio: Velox (PC games), Lagopus (software), Zerda (mobile games)", "Wrote the code for the team's games", "Built MyEverythingList on my own", "Built the studio site without a framework"],
+      tr: ["Ekibi kurdum: Velox (PC oyun), Lagopus (yazılım), Zerda (mobil oyun)", "Ekibin oyunlarının kodunu yazdım", "Myriadex'i tek başıma geliştirdim", "Tanıtım sitesini çerçevesiz yaptım"],
+      en: ["Founded the studio: Velox (PC games), Lagopus (software), Zerda (mobile games)", "Wrote the code for the team's games", "Built Myriadex on my own", "Built the studio site without a framework"],
     },
   },
   {
@@ -258,7 +252,7 @@ const quests = [
 
 // Başarımlar. icon: assets içindeki piksel ikon adı (src/icons.js)
 const achievements = [
-  { icon: "globe", name: { tr: "Çok dilli", en: "Polyglot" }, how: { tr: "MyEverythingList'i 19 dilde yayına al", en: "Ship MyEverythingList in 19 languages" } },
+  { icon: "globe", name: { tr: "Çok dilli", en: "Polyglot" }, how: { tr: "Myriadex'i 19 dilde yayına al", en: "Ship Myriadex in 19 languages" } },
   { icon: "star", name: { tr: "Yıldız avcısı", en: "Star collector" }, how: { tr: "NeRoBoT GitHub'da 7 yıldız topla", en: "Get 7 stars on GitHub for NeRoBoT" } },
   { icon: "flag", name: "Global Game Jam", how: { tr: "2026'da İstanbul @BUG'da bir oyun bitir", en: "Finish a game at Istanbul @BUG in 2026" } },
   { icon: "flag", name: { tr: "Yıldız Jam", en: "Yıldız Jam" }, how: { tr: "The Rolling Pizz'i jam süresinde yetiştir", en: "Finish The Rolling Pizz within the jam" } },
@@ -273,11 +267,11 @@ const achievements = [
 
 // Yetenek ağacı
 const skills = [
-  { branch: { tr: "Oyun", en: "Games" }, items: ["Unity 6", "URP", "NavMesh", "Input System", "Unreal (Blueprint)", "Ren'Py"], used: "Kralın Sözü, Under the Counter, LAST DAWN, RaiPy" },
-  { branch: { tr: "Web ve backend", en: "Web & backend" }, items: ["React 19", "Next.js", "Vite", "Tailwind", "TanStack Query", "Zod", "Node.js", "FastAPI", "SQLAlchemy", "WebSocket", "JWT", "OAuth 2.0"], used: "MyEverythingList, Parsel, Heren Agent" },
-  { branch: { tr: "Veri ve bulut", en: "Data & cloud" }, items: ["Supabase", "PostgreSQL", "SQLite", "Cloudflare Workers", "Docker", "GitHub Actions", "Render"], used: "MyEverythingList, Oyun Vitrini, Görevler" },
+  { branch: { tr: "Oyun", en: "Games" }, items: ["Unity 6", "URP", "NavMesh", "Input System", "Unreal (Blueprint)", "Ren'Py"], used: "Kralın Sözü, Under the Counter, RaiPy" },
+  { branch: { tr: "Web ve backend", en: "Web & backend" }, items: ["React 19", "Next.js", "Vite", "Tailwind", "TanStack Query", "Zod", "Node.js", "FastAPI", "SQLAlchemy", "WebSocket", "JWT", "OAuth 2.0"], used: "Myriadex, Parsel" },
+  { branch: { tr: "Veri ve bulut", en: "Data & cloud" }, items: ["Supabase", "PostgreSQL", "SQLite", "Cloudflare Workers", "Docker", "GitHub Actions", "Render"], used: "Myriadex, Oyun Vitrini, Görevler" },
   { branch: { tr: "Masaüstü ve mobil", en: "Desktop & mobile" }, items: ["Electron", "Tauri v2", "Expo", "React Native", "Capacitor", "PWA"], used: "NeRoBoT, RaiPy, Pati Rotası, Kafe Finans" },
-  { branch: { tr: "Yapay zekâ", en: "AI" }, items: ["LLM entegrasyonu|LLM integration", "Claude API", "Ollama", "diffusers", "ComfyUI", "faster-whisper", "Piper TTS"], used: "NeRoBoT, RaiPy, Heren Agent, Parsel" },
+  { branch: { tr: "Yapay zekâ", en: "AI" }, items: ["LLM entegrasyonu|LLM integration", "Claude API", "Ollama", "diffusers", "ComfyUI", "faster-whisper", "Piper TTS"], used: "NeRoBoT, RaiPy, Parsel" },
   { branch: { tr: "Test ve araçlar", en: "Testing & tools" }, items: ["Vitest", "pytest", "Playwright", "Git", "Linux", "ffmpeg"], used: "RaiPy, Kralın Sözü, Parsel" },
   { branch: { tr: "Tasarım", en: "Design" }, items: ["Photoshop", "Affinity", "VRoid Studio", "SolidWorks", "Arduino"], used: { tr: "Troia Game Jam, manga fansub", en: "Troia Game Jam, manga fansub" } },
 ];
@@ -335,8 +329,8 @@ const issues = [
     meta: {
       title: { tr: "Salih Yazıtaş · Oyun: Kralın Sözü ve diğer oyunlar", en: "Salih Yazıtaş · Games: Kralın Sözü and more" },
       description: {
-        tr: "Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, LAST DAWN, Pati Rotası, jam oyunları ve Volpen'in oyunları.",
-        en: "Games by Salih Yazıtaş: the HUD-less guard game Kralın Sözü, Under the Counter (lead programmer), LAST DAWN, Pati Rotası, jam games and Volpen's games.",
+        tr: "Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, Pati Rotası, jam oyunları ve Volpen'in oyunları.",
+        en: "Games by Salih Yazıtaş: the HUD-less guard game Kralın Sözü, Under the Counter (lead programmer), Pati Rotası, jam games and Volpen's games.",
       },
     },
     cover: {
@@ -355,39 +349,39 @@ const issues = [
       letter: {
         tr: [
           "Bu sayı oyunlara ayrıldı. Kapakta tek başıma yaptığım Kralın Sözü var: ekranında tek bir gösterge olmayan, bir halk hikâyesinden uyarlanmış bir nöbet oyunu.",
-          "Ardından ekip oyunları geliyor: baş programcısı olduğum Under the Counter, Volpen'de yazılım ve pazarlamasını yürüttüğüm LAST DAWN ve jamlerde yaptığımız oyunlar. Hepsi Unity ve C# ile.",
+          "Ardından ekip oyunları geliyor: baş programcısı olduğum Under the Counter ve jamlerde yaptığımız oyunlar. Hepsi Unity ve C# ile.",
         ],
         en: [
           "This issue is about games. On the cover is Kralın Sözü, which I made on my own: a guard game based on a folk tale, with not a single gauge on screen.",
-          "Then come the team games: Under the Counter, where I'm lead programmer, LAST DAWN, where I run software and marketing at Volpen, and the games we made at jams. All in Unity and C#.",
+          "Then come the team games: Under the Counter, where I'm lead programmer, and the games we made at jams. All in Unity and C#.",
         ],
       },
       numbers: [
-        { v: "10", k: { tr: "oyun projesi", en: "game projects" } },
+        { v: "9", k: { tr: "oyun projesi", en: "game projects" } },
         { v: "3", k: { tr: "jam: GGJ, Yıldız, Troia", en: "jams: GGJ, Yıldız, Troia" } },
         { v: "88", k: { tr: "script, Under the Counter", en: "scripts, Under the Counter" } },
         { v: "21", k: { tr: "kulüp oyunu, Oyun Vitrini", en: "club games, Oyun Vitrini" } },
       ],
     },
-    back: { image: "last-dawn.webp", next: ui.next },
+    back: { next: ui.next },
   },
   {
     key: "yazilim", n: 3, slug: { tr: "yazilim", en: "software" },
     name: { tr: "Yazılım", en: "Software" },
-    deck: { tr: "MyEverythingList, staj projesi Parsel, açık kaynak araçlar ve kafe işleri.", en: "MyEverythingList, the Parsel internship, open-source tools and cafe work." },
+    deck: { tr: "Myriadex, staj projesi Parsel, açık kaynak araçlar ve kafe işleri.", en: "Myriadex, the Parsel internship, open-source tools and cafe work." },
     meta: {
-      title: { tr: "Salih Yazıtaş · Yazılım: MyEverythingList ve diğer projeler", en: "Salih Yazıtaş · Software: MyEverythingList and more" },
+      title: { tr: "Salih Yazıtaş · Yazılım: Myriadex ve diğer projeler", en: "Salih Yazıtaş · Software: Myriadex and more" },
       description: {
-        tr: "Salih Yazıtaş'ın yazılımları: 19 dilde yayındaki MyEverythingList, açık kaynak NeRoBoT, RaiPy, Heren Agent, Stoneograph stajında yazdığı Parsel ve Petra Cafe için yaptığı işler.",
-        en: "Software by Salih Yazıtaş: MyEverythingList live in 19 languages, open-source NeRoBoT, RaiPy, Heren Agent, Parsel from a Stoneograph internship and work for Petra Cafe.",
+        tr: "Salih Yazıtaş'ın yazılımları: 19 dilde yayındaki Myriadex, açık kaynak NeRoBoT, RaiPy, Stoneograph stajında yazdığı Parsel ve Petra Cafe için yaptığı işler.",
+        en: "Software by Salih Yazıtaş: Myriadex live in 19 languages, open-source NeRoBoT, RaiPy, Parsel from a Stoneograph internship and work for Petra Cafe.",
       },
     },
     cover: {
       kicker: { tr: "Kapak konusu", en: "Cover story" },
-      title: { tr: "MyEverythingList", en: "MyEverythingList" },
+      title: { tr: "Myriadex", en: "Myriadex" },
       deck: { tr: "Tek başına geliştirilip 19 dilde yayına alınan, reklamsız bir medya takip platformu.", en: "An ad-free media tracker, built by one person and live in 19 languages." },
       lines: [
-        { big: { tr: "58 bin", en: "58k" }, text: { tr: "satır TypeScript", en: "lines of TypeScript" }, href: "#myeverythinglist-2" },
+        { big: { tr: "71 bin", en: "71k" }, text: { tr: "satır TypeScript", en: "lines of TypeScript" }, href: "#myriadex-2" },
         { big: "614", text: { tr: "testli yapay zekâ motoru: RaiPy", en: "tests behind an AI engine: RaiPy" }, href: "#raipy" },
       ],
       sticker: { top: { tr: "Açık kaynak", en: "Open source" }, main: { tr: "NeRoBoT içeride", en: "NeRoBoT inside" }, href: "#nerobot" },
@@ -396,16 +390,16 @@ const issues = [
       title: { tr: "Yazılım masasından", en: "From the software desk" },
       letter: {
         tr: [
-          "Bu sayı yazılımlara ayrıldı. Kapakta Ağustos'tan Ekim'e tek başıma geliştirip 19 dilde yayına aldığım MyEverythingList var.",
+          "Bu sayı yazılımlara ayrıldı. Kapakta Ağustos'tan beri tek başıma geliştirdiğim, 19 dilde yayında olan Myriadex var.",
           "Ardından açık kaynak masaüstü uygulamaları, Stoneograph stajında yazdığım açık artırma platformu Parsel ve bir kafenin kasasıyla konuşan servisler geliyor. React, Python, Go ve Rust ile.",
         ],
         en: [
-          "This issue is about software. On the cover is MyEverythingList, which I built on my own from August to October and shipped in 19 languages.",
+          "This issue is about software. On the cover is Myriadex, which I've been building on my own since August and which is live in 19 languages.",
           "Then come open-source desktop apps, Parsel, the auction platform I built during my internship at Stoneograph, and services that talk to a cafe's register. In React, Python, Go and Rust.",
         ],
       },
       numbers: [
-        { v: "13", k: { tr: "yazılım projesi", en: "software projects" } },
+        { v: "12", k: { tr: "yazılım projesi", en: "software projects" } },
         { v: "19", k: { tr: "dilde yayında", en: "languages live" } },
         { v: "103", k: { tr: "test, Parsel backend", en: "tests, Parsel backend" } },
         { v: "7", k: { tr: "GitHub yıldızı, NeRoBoT", en: "GitHub stars, NeRoBoT" } },
@@ -451,15 +445,15 @@ const work = [
     meta: { tr: "Velox (PC oyun), Lagopus (yazılım), Zerda (mobil oyun)", en: "Velox (PC games), Lagopus (software), Zerda (mobile games)" },
     bullets: {
       tr: [
-        "Oyun, yazılım ve tasarım üreten bağımsız ekibi kurdum; ana ürünü MyEverythingList'i tek başıma geliştirdim.",
-        "Ekibin oyunlarının kodunu yazdım (ColorLand, ÜçKKeNİci, Ağaçlaştırılmış Elma); LAST DAWN'da yazılım ve pazarlamadan sorumluyum.",
+        "Oyun, yazılım ve tasarım üreten bağımsız ekibi kurdum; ana ürünü Myriadex'i tek başıma geliştirdim.",
+        "Ekibin oyunlarının kodunu yazdım (ColorLand, ÜçKKeNİci, Ağaçlaştırılmış Elma).",
       ],
       en: [
-        "I founded an independent team making games, software and design, and built its main product, MyEverythingList, on my own.",
-        "I wrote the code for the team's games (ColorLand, ÜçKKeNİci, Ağaçlaştırılmış Elma) and handle software and marketing for LAST DAWN.",
+        "I founded an independent team making games, software and design, and built its main product, Myriadex, on my own.",
+        "I wrote the code for the team's games (ColorLand, ÜçKKeNİci, Ağaçlaştırılmış Elma).",
       ],
     },
-    link: { issue: "oyun", id: "last-dawn" },
+    link: { issue: "oyun", id: "colorland" },
   },
 ];
 
@@ -474,8 +468,11 @@ const school = [
   quests[6], quests[7],
 ];
 
-// Masa (giriş sayfası)
+// Masa (/dergi/, /en/magazine/)
 const desk = {
+  title: { tr: "Salih Yazıtaş · YAZITAŞ dergisi: Ben, Oyun, Yazılım", en: "Salih Yazıtaş · YAZITAŞ magazine: About me, Games, Software" },
+  description: { tr: "Salih Yazıtaş'ın işleri, sayfaları çevrilen üç sayılık bir dergi olarak: Ben, Oyun ve Yazılım.", en: "Salih Yazıtaş's work as a three-issue magazine you can flip through: About me, Games and Software." },
+  home: { tr: "Ana sayfa", en: "Home" },
   heading: { tr: "Salih Yazıtaş: masada üç sayı var, birini seç", en: "Salih Yazıtaş: three issues on the desk, pick one" },
   note: { tr: "Hangisini okumak istersin?", en: "Which one would you like to read?" },
   noteSmall: { tr: "Bir sayıyı seç", en: "Pick an issue" },
@@ -485,7 +482,7 @@ const desk = {
   cvLabel: { tr: "CV'yi indir, Türkçe PDF", en: "Download CV, English PDF" },
   openWord: { tr: "Aç", en: "Open" },
   back: { tr: "Masa", en: "Desk" },
-  backLabel: { tr: "Masaya dön: üç sayının durduğu giriş", en: "Back to the desk with all three issues" },
+  backLabel: { tr: "Masaya dön: üç sayı bir arada", en: "Back to the desk with all three issues" },
   shelf: { tr: "Masadaki diğer sayılar", en: "Other issues on the desk" },
   issueWord: { tr: "Sayı", en: "Issue" },
 };

@@ -737,8 +737,10 @@ html[data-issue="yazilim"] { --issue: var(--blue); }
 .app .cover--ben .cover-photo { top: 42%; right: 22px; width: min(48vw, 230px); translate: 0 -50%; }
 .app .cover--ben .sticker { left: 18px; top: auto; bottom: calc(50% - 30px); width: 92px; margin: 0; }
 .app .cover--ben .cover-story { max-width: none; }
-.app .cover--yazilim .cover-screen { left: 18px; right: 10px; top: 38%; translate: 0 -50%; }
+.app .cover--yazilim .cover-screen { left: auto; right: 10px; width: min(100% - 28px, 440px); top: 42%; translate: 0 -50%; }
 .app .cover--yazilim .sticker { right: 14px; top: 23%; width: 92px; margin: 0; }
+/* Alçak ekranda kapak ezilmez, kendi içinde kayar */
+.app .page--cover .page-inner { min-height: max(100%, 720px); }
 .app .cover--ben .cover-inner, .app .cover--yazilim .cover-inner { grid-template-areas: "issue" "mast" "story" "lines"; }
 
 /* ---------- İçindekiler: sayfa satırları ve masadaki diğer sayılar ---------- */

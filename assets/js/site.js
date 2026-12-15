@@ -363,6 +363,7 @@
     go(n, true);
   });
   function pageFor(id) {
+    if (id === "myeverythinglist") id = "myriadex"; // projenin eski adı
     if (!id) return 1;
     var m = /^s(\d+)$/.exec(id);
     if (m) return Number(m[1]);
@@ -423,7 +424,7 @@
   });
   // Masadan gelindiyse kapak zaten masadaki dergiyle aynı yerde: logo animasyonu tekrar oynamasın
   var fromDesk = false;
-  try { var ref = new URL(document.referrer); fromDesk = ref.origin === location.origin && /^\/(en\/)?$/.test(ref.pathname); } catch (e) {}
+  try { var ref = new URL(document.referrer); fromDesk = ref.origin === location.origin && /^\/(dergi|en\/magazine)\/$/.test(ref.pathname); } catch (e) {}
 
   // ---------- Başlat ----------
   current = pageFor(location.hash.slice(1)) || 1;
