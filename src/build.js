@@ -520,7 +520,8 @@ function site(lang) {
     try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
-    d.classList.add("reader", innerWidth < 720 || innerHeight < 512 ? "app" : "print");
+    // Giriş sayfası okuyucu değil: "reader" gövdeyi kilitler, sayfa kaymaz
+    if (!d.classList.contains("is-home")) d.classList.add("reader", innerWidth < 720 || innerHeight < 512 ? "app" : "print");
   })();
 </script>`;
 
