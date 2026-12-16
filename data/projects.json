@@ -410,7 +410,7 @@
       "id": "pati-rotasi",
       "track": "game",
       "tier": "card",
-      "hidden": false,
+      "hidden": true,
       "title": "Pati Rotası",
       "subtitle": {
         "tr": "",
@@ -587,7 +587,7 @@
     {
       "id": "colorland",
       "track": "game",
-      "tier": "compact",
+      "tier": "card",
       "hidden": false,
       "title": "ColorLand",
       "subtitle": {
@@ -631,7 +631,8 @@
           "label": "play",
           "href": "https://volpentr.itch.io/colorland"
         }
-      ]
+      ],
+      "half": true
     },
     {
       "id": "uckkenici",
@@ -1267,7 +1268,7 @@
       "id": "kafe-finans",
       "track": "code",
       "tier": "card",
-      "hidden": false,
+      "hidden": true,
       "title": "Kafe Finans",
       "subtitle": {
         "tr": "",
@@ -1443,7 +1444,7 @@
     {
       "id": "gorevler",
       "track": "code",
-      "tier": "compact",
+      "tier": "card",
       "hidden": false,
       "title": "Görevler",
       "subtitle": {
@@ -1484,7 +1485,8 @@
       },
       "art": null,
       "gallery": [],
-      "links": []
+      "links": [],
+      "half": true
     },
     {
       "id": "volpen-site",

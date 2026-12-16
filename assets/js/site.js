@@ -321,9 +321,11 @@
   // Bir kaydırma hareketi (araları 220 ms'den kısa olaylar) en çok bir sayfa çevirir.
   var gestureAt = 0, turned = false, scrolledAt = 0;
   book.addEventListener("scroll", function () { scrolledAt = Date.now(); }, { capture: true, passive: true });
+  var embed = root.classList.contains("embed");
   book.addEventListener("wheel", function (e) {
     if (e.ctrlKey) return; // yakınlaştırma
     var horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2;
+    if (embed && !horiz) return; // gömülüyken dikey tekerlek giriş sayfasını kaydırır
     var d = horiz ? e.deltaX : e.deltaY;
     var now = Date.now();
     if (now - gestureAt > 220) turned = false;
@@ -347,7 +349,7 @@
   book.addEventListener("touchend", function (e) {
     var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy, quick = Date.now() - st < 900;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && quick) step(dx < 0 ? 1 : -1);
-    else if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.4 && quick) {
+    else if (!embed && Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.4 && quick) {
       if (dy < 0 && atEnd) step(1);
       else if (dy > 0 && atTop) step(-1);
     }

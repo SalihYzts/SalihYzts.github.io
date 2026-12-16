@@ -39,6 +39,9 @@
     try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
+    // Girişin içine gömülü dergi: dış bağlantılar gizlenir, tema girişle birlikte değişir
+    if (window.self !== window.top) d.classList.add("embed");
+    addEventListener("storage", function (e) { if (e.key === "theme" && e.newValue) d.dataset.theme = e.newValue; });
     // Giriş sayfası okuyucu değil: "reader" gövdeyi kilitler, sayfa kaymaz
     if (!d.classList.contains("is-home")) d.classList.add("reader", innerWidth < 720 || innerHeight < 512 ? "app" : "print");
   })();

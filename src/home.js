@@ -41,17 +41,15 @@ const T = {
   skillsTitle: { tr: "Neyi nerede kullandım", en: "What I've used, and where" },
   langs: { tr: "Diller", en: "Languages" },
   magTitle: { tr: "Aynı işler, dergi olarak", en: "The same work, as a magazine" },
-  magText: {
-    tr: "Bu siteyi üç sayılık bir dergi olarak da tasarladım. Masadan bir sayı seç, sayfalarını çevirerek oku.",
-    en: "I also designed this site as a three-issue magazine. Pick an issue from the desk and flip through it.",
-  },
-  magCta: { tr: "Dergiyi aç", en: "Open the magazine" },
+  magText: { tr: "Bir sayıya tıkla, alttaki oklarla ya da ok tuşlarıyla sayfaları çevir.", en: "Click an issue, then flip the pages with the arrows below or your arrow keys." },
+  magFrame: { tr: "YAZITAŞ dergisi: masadaki üç sayı", en: "YAZITAŞ magazine: three issues on a desk" },
+  magCta: { tr: "Tam ekran aç", en: "Open full screen" },
   contactTitle: { tr: "Birlikte çalışalım", en: "Let's work together" },
   contactText: { tr: "Staj, ekip ya da proje için yazabilirsin. Her mesajı okuyorum.", en: "Write to me about internships, teams or projects. I read every message." },
 };
 
 // Görselli ikinci sıra; kalanlar adlarıyla listelenir
-const SECOND = { game: ["the-rolling-pizz", "pati-rotasi", "kralin-sozu"], code: ["nerobot", "raipy", "kafe-finans"] };
+const SECOND = { game: ["the-rolling-pizz", "lets-cook-a-mask", "kralin-sozu"], code: ["nerobot", "raipy", "oyun-vitrini"] };
 
 module.exports = function home(h) {
   const { lang, L, esc, icon, brand, head, projects, issueUrl, deskUrl, homeUrl, cvHref, legacy, jsonld } = h;
@@ -163,9 +161,9 @@ ${head}
   </section>
 
   <section class="mag-band" aria-labelledby="h-mag">
-    <div class="wrap mag-grid">
-      <div><h2 id="h-mag">${t("magTitle")}</h2><p>${t("magText")}</p><p><a class="hb hb--yellow" href="${deskUrl(lang)}">${t("magCta")}</a></p></div>
-      <img src="/assets/og/og-${lang}.jpg" width="1200" height="630" alt="" loading="lazy" decoding="async">
+    <div class="wrap">
+      <div class="mag-head"><div><h2 id="h-mag">${t("magTitle")}</h2><p>${t("magText")}</p></div><a class="mag-full" href="${deskUrl(lang)}">${t("magCta")}</a></div>
+      <iframe class="mag-frame" src="${deskUrl(lang)}" title="${t("magFrame")}" loading="lazy"></iframe>
     </div>
   </section>
 

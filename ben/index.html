@@ -39,6 +39,9 @@
     try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
+    // Girişin içine gömülü dergi: dış bağlantılar gizlenir, tema girişle birlikte değişir
+    if (window.self !== window.top) d.classList.add("embed");
+    addEventListener("storage", function (e) { if (e.key === "theme" && e.newValue) d.dataset.theme = e.newValue; });
     // Giriş sayfası okuyucu değil: "reader" gövdeyi kilitler, sayfa kaymaz
     if (!d.classList.contains("is-home")) d.classList.add("reader", innerWidth < 720 || innerHeight < 512 ? "app" : "print");
   })();
@@ -111,8 +114,8 @@
         <p class="job-date">2026</p>
         <h3 class="job-title">Yazılım ve otomasyon danışmanı</h3>
         <p class="job-org">Petra Cafe, Çanakkale · serbest</p>
-        <ul class="job-list"><li>Truva Teknoloji ile QR menü ve garson uygulamasından gelen siparişleri birkaç saniyede kasadaki Akınsoft'a işleyen bir Windows servisi yazdım (Go, ~3.600 satır).</li><li>Aynı siparişin iki kez yazılmasını engelleyen bir iş kaydı kurdum; kafenin gelir-gider uygulaması Kafe Finans'ı geliştirdim.</li></ul>
-        <p class="job-more"><a href="/yazilim/#kafe-finans">Yazılım sayısında: <span translate="no">Kafe Finans</span>, s. 5 →</a></p>
+        <ul class="job-list"><li>Truva Teknoloji ile QR menü ve garson uygulamasından gelen siparişleri birkaç saniyede kasadaki Akınsoft'a işleyen bir Windows servisi yazdım (Go, ~3.600 satır).</li><li>Aynı siparişin iki kez yazılmasını engelleyen bir iş kaydı kurdum; servis internet kesilince kendiliğinden toparlanıyor.</li></ul>
+        <p class="job-more"><a href="/yazilim/#truva-arabirimi">Yazılım sayısında: <span translate="no">Truva–Akınsoft arabirimi</span>, s. 5 →</a></p>
       </article>
       <article class="job">
         <p class="job-date">Ağustos 2026</p>
@@ -126,7 +129,7 @@
         <h3 class="job-title">Kurucu ve yazılım geliştirici</h3>
         <p class="job-org">Volpen</p>
         <ul class="job-list"><li>Oyun, yazılım ve tasarım üreten bağımsız ekibi kurdum; ana ürünü Myriadex'i tek başıma geliştirdim.</li><li>Ekibin oyunlarının kodunu yazdım (ColorLand, ÜçKKeNİci, Ağaçlaştırılmış Elma).</li></ul>
-        <p class="job-more"><a href="/oyun/#colorland">Oyun sayısında: <span translate="no">ColorLand</span>, s. 7 →</a></p>
+        <p class="job-more"><a href="/oyun/#colorland">Oyun sayısında: <span translate="no">ColorLand</span>, s. 6 →</a></p>
       </article></div>
     <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Sayı 1 · Ben</span><span class="page-no">3</span></footer>
   </section>

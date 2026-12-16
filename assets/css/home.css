@@ -107,9 +107,12 @@ html.is-home { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
 /* Dergi ve iletişim */
 .mag-band { margin-top: clamp(64px, 9vw, 112px); background: #2a1a10; color: #fff; }
-.mag-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding-block: clamp(40px, 6vw, 72px); }
-.mag-grid p { margin-top: 16px; max-width: 48ch; }
-.mag-grid img { width: 100%; border-radius: var(--radius); }
+.mag-band > .wrap { padding-block: clamp(40px, 6vw, 72px); }
+.mag-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; }
+.mag-head p { margin-top: 12px; }
+.mag-full { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.mag-frame { display: block; width: 100%; height: clamp(560px, 78vh, 720px); margin-top: 24px; border: 0; border-radius: 10px; background: #120c08; }
+.mag-band :focus-visible { outline-color: var(--yellow); }
 .contact { position: relative; padding-bottom: clamp(88px, 9vw, 112px); }
 .contact .fox { position: absolute; right: 0; bottom: 0; }
 .contact > p { margin-top: 14px; }
@@ -143,8 +146,8 @@ html.is-home { scroll-behavior: smooth; scroll-padding-top: 64px; }
   .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .more-grid li:first-child { grid-column: 1 / -1; }
   .work-t { font-size: 1.1rem; }
-  .rest, .job, .skills > div, .mag-grid { grid-template-columns: minmax(0, 1fr); }
-  .mag-grid { gap: 28px; }
+  .rest, .job, .skills > div { grid-template-columns: minmax(0, 1fr); }
+  .mag-frame { height: min(640px, 82svh); }
   .contact .fox { --p: 4px; }
 }
 @media (max-width: 480px) { .me-facts { grid-template-columns: minmax(0, 1fr); } }

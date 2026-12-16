@@ -39,6 +39,9 @@
     try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
+    // Girişin içine gömülü dergi: dış bağlantılar gizlenir, tema girişle birlikte değişir
+    if (window.self !== window.top) d.classList.add("embed");
+    addEventListener("storage", function (e) { if (e.key === "theme" && e.newValue) d.dataset.theme = e.newValue; });
     // Giriş sayfası okuyucu değil: "reader" gövdeyi kilitler, sayfa kaymaz
     if (!d.classList.contains("is-home")) d.classList.add("reader", innerWidth < 720 || innerHeight < 512 ? "app" : "print");
   })();
@@ -57,7 +60,7 @@
   <nav class="pager" aria-label="Magazine pages">
     <button type="button" class="pager-btn" data-prev aria-label="Previous page" aria-keyshortcuts="ArrowLeft"><svg class="px" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5 1h1v1h-1zM4 2h2v1h-2zM3 3h3v1h-3zM2 4h10v1h-10zM1 5h11v1h-11zM1 6h11v1h-11zM2 7h10v1h-10zM3 8h3v1h-3zM4 9h2v1h-2zM5 10h1v1h-1z"/></svg></button>
     <label class="pager-jump"><span class="sr">Go to page</span>
-      <select data-jump><option value="1">1. Cover</option><option value="2">2. Myriadex</option><option value="3">3. Myriadex (2)</option><option value="4">4. NeRoBoT, RaiPy</option><option value="5">5. Parsel, Kafe Finans</option><option value="6">6. Truva–Akınsoft arabirimi, Oyun Vitrini</option><option value="7">7. In brief: tools and sites</option><option value="8">8. Back cover</option></select>
+      <select data-jump><option value="1">1. Cover</option><option value="2">2. Myriadex</option><option value="3">3. Myriadex (2)</option><option value="4">4. NeRoBoT, RaiPy</option><option value="5">5. Parsel, Truva–Akınsoft arabirimi</option><option value="6">6. Oyun Vitrini, Görevler</option><option value="7">7. In brief: tools and sites</option><option value="8">8. Back cover</option></select>
     </label>
     <button type="button" class="pager-btn" data-next aria-label="Next page" aria-keyshortcuts="ArrowRight"><svg class="px" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1h1v1h-1zM6 2h2v1h-2zM6 3h3v1h-3zM0 4h10v1h-10zM0 5h11v1h-11zM0 6h11v1h-11zM0 7h10v1h-10zM6 8h3v1h-3zM6 9h2v1h-2zM6 10h1v1h-1z"/></svg></button>
     <p class="sr" aria-live="polite" data-status></p>
@@ -133,7 +136,7 @@
       </article></div>
     <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Issue 3 · Software</span><span class="page-no">4</span></footer>
   </section>
-  <section class="page page--duo sec--code page--right" id="parsel-ve-kafe-finans" data-page="5" role="group" aria-roledescription="page" aria-label="Parsel, Kafe Finans, 5 / 8">
+  <section class="page page--duo sec--code page--right" id="parsel-ve-truva-arabirimi" data-page="5" role="group" aria-roledescription="page" aria-label="Parsel, Truva–Akınsoft arabirimi, 5 / 8">
     <div class="page-inner">
       <article class="duo" id="parsel" aria-labelledby="parsel-h">
         <div class="rv-frame duo-frame"><div class="rv-art"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Drawing of a land parcel on a grid with a countdown">
@@ -157,22 +160,6 @@
           
         </div>
       </article>
-      <article class="duo" id="kafe-finans" aria-labelledby="kafe-finans-h">
-        <div class="rv-frame duo-frame"><img src="/assets/img/kafe-finans.webp" width="960" height="600" alt="Kafe Finans statistics screen with demo data" loading="lazy" decoding="async"></div>
-        <div class="duo-text">
-          <h3 class="rv-title" id="kafe-finans-h" translate="no" lang="en">Kafe Finans</h3>
-          <p class="duo-meta">Petra Cafe work, desktop app, 2026</p>
-          <p class="rv-deck">An income, expense and revenue app for the cafe. It checks hand-entered revenue against the POS end-of-day totals day by day and reads POS deposits and fees from bank statements.</p>
-          <div class="rv-body rv-body--nocap"><p><b class="runin">Runs on the register</b> PC; phones connect over VPN with a PIN.</p><p>Every name and amount in the screenshot is made-up demo data.</p></div>
-          <ul class="duo-stats" aria-label="By the numbers"><li><b>240</b> Test</li></ul>
-          <p class="duo-tech">Electron, React, TypeScript, SQLite, Vitest</p>
-          
-        </div>
-      </article></div>
-    <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Issue 3 · Software</span><span class="page-no">5</span></footer>
-  </section>
-  <section class="page page--duo sec--code page--left" id="truva-arabirimi-ve-oyun-vitrini" data-page="6" role="group" aria-roledescription="page" aria-label="Truva–Akınsoft arabirimi, Oyun Vitrini, 6 / 8">
-    <div class="page-inner">
       <article class="duo" id="truva-arabirimi" aria-labelledby="truva-arabirimi-h">
         <div class="rv-frame duo-frame"><div class="rv-art"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Drawing of orders flowing from a QR menu to the register">
       <g fill="none" stroke="currentColor" stroke-width="2">
@@ -194,7 +181,11 @@
           <p class="duo-tech">Go, Windows Service, HTTPS, Akınsoft Wolvox</p>
           
         </div>
-      </article>
+      </article></div>
+    <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Issue 3 · Software</span><span class="page-no">5</span></footer>
+  </section>
+  <section class="page page--duo sec--code page--left" id="oyun-vitrini-ve-gorevler" data-page="6" role="group" aria-roledescription="page" aria-label="Oyun Vitrini, Görevler, 6 / 8">
+    <div class="page-inner">
       <article class="duo" id="oyun-vitrini" aria-labelledby="oyun-vitrini-h">
         <div class="rv-frame duo-frame"><img src="/assets/img/oyun-vitrini.webp" width="960" height="748" alt="Oyun Vitrini home page" loading="lazy" decoding="async"></div>
         <div class="duo-text">
@@ -206,23 +197,25 @@
           <p class="duo-tech">Node.js, SQLite, Electron</p>
           
         </div>
+      </article>
+      <article class="duo" id="gorevler" aria-labelledby="gorevler-h">
+        <div class="rv-frame duo-frame"><img src="/assets/img/gorevler.webp" width="960" height="600" alt="Görevler Today screen with demo data" loading="lazy" decoding="async"></div>
+        <div class="duo-text">
+          <h3 class="rv-title" id="gorevler-h" translate="no" lang="tr">Görevler</h3>
+          <p class="duo-meta">Personal productivity app, 2026</p>
+          <p class="rv-deck">Tasks, projects and time in one place: auto-scheduling, focus tracking, habits and Google Calendar sync.</p>
+          
+          
+          <p class="duo-tech">pnpm monorepo, React, PostgreSQL, Docker</p>
+          
+        </div>
       </article></div>
     <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Issue 3 · Software</span><span class="page-no">6</span></footer>
   </section>
   <section class="page page--briefs sec--code page--right" id="yazilim-kisa" data-page="7" role="group" aria-roledescription="page" aria-label="In brief: tools and sites, 7 / 8">
     <div class="page-inner">
       <h2 class="briefs-title">In brief: tools and sites</h2>
-      <ul class="brief-list brief-list--six">
-        <li class="brief" id="gorevler">
-          <div class="brief-frame"><img src="/assets/img/gorevler.webp" width="960" height="600" alt="Görevler Today screen with demo data" loading="lazy" decoding="async"></div>
-          <div class="brief-text">
-            <h3 class="brief-title" translate="no" lang="tr">Görevler</h3>
-            
-            <p class="brief-meta">Personal productivity app, 2026</p>
-            <p class="brief-pitch">Tasks, projects and time in one place: auto-scheduling, focus tracking, habits and Google Calendar sync.</p>
-            
-          </div>
-        </li>
+      <ul class="brief-list brief-list--four">
         <li class="brief" id="volpen-site">
           <div class="brief-frame"><img src="/assets/img/volpen.webp" width="960" height="748" alt="Volpen website home page" loading="lazy" decoding="async"></div>
           <div class="brief-text">

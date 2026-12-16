@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salih Yazıtaş · Oyun: Kralın Sözü ve diğer oyunlar</title>
-<meta name="description" content="Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, Pati Rotası, jam oyunları ve Volpen'in oyunları.">
+<meta name="description" content="Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, jam oyunları ve Volpen'in oyunları.">
 <meta name="author" content="Salih Yazıtaş">
 <link rel="canonical" href="https://salihyzts.github.io/oyun/">
 <link rel="alternate" hreflang="tr" href="https://salihyzts.github.io/oyun/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Salih Yazıtaş">
 <meta property="og:title" content="Salih Yazıtaş · Oyun: Kralın Sözü ve diğer oyunlar">
-<meta property="og:description" content="Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, Pati Rotası, jam oyunları ve Volpen'in oyunları.">
+<meta property="og:description" content="Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, jam oyunları ve Volpen'in oyunları.">
 <meta property="og:url" content="https://salihyzts.github.io/oyun/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
@@ -39,6 +39,9 @@
     try { t = localStorage.getItem("theme"); } catch (e) {}
     if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
+    // Girişin içine gömülü dergi: dış bağlantılar gizlenir, tema girişle birlikte değişir
+    if (window.self !== window.top) d.classList.add("embed");
+    addEventListener("storage", function (e) { if (e.key === "theme" && e.newValue) d.dataset.theme = e.newValue; });
     // Giriş sayfası okuyucu değil: "reader" gövdeyi kilitler, sayfa kaymaz
     if (!d.classList.contains("is-home")) d.classList.add("reader", innerWidth < 720 || innerHeight < 512 ? "app" : "print");
   })();
@@ -57,7 +60,7 @@
   <nav class="pager" aria-label="Dergi sayfaları">
     <button type="button" class="pager-btn" data-prev aria-label="Önceki sayfa" aria-keyshortcuts="ArrowLeft"><svg class="px" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5 1h1v1h-1zM4 2h2v1h-2zM3 3h3v1h-3zM2 4h10v1h-10zM1 5h11v1h-11zM1 6h11v1h-11zM2 7h10v1h-10zM3 8h3v1h-3zM4 9h2v1h-2zM5 10h1v1h-1z"/></svg></button>
     <label class="pager-jump"><span class="sr">Sayfaya git</span>
-      <select data-jump><option value="1">1. Kapak</option><option value="2">2. Kralın Sözü</option><option value="3">3. Kralın Sözü (2)</option><option value="4">4. Kralın Sözü: Oyunun içi</option><option value="5">5. Under the Counter, Pati Rotası</option><option value="6">6. Let's Cook a Mask, The Rolling Pizz</option><option value="7">7. Kısa kısa: jam ve ekip oyunları</option><option value="8">8. Arka kapak</option></select>
+      <select data-jump><option value="1">1. Kapak</option><option value="2">2. Kralın Sözü</option><option value="3">3. Kralın Sözü (2)</option><option value="4">4. Kralın Sözü: Oyunun içi</option><option value="5">5. Under the Counter, Let's Cook a Mask</option><option value="6">6. The Rolling Pizz, ColorLand</option><option value="7">7. Kısa kısa: jam ve ekip oyunları</option><option value="8">8. Arka kapak</option></select>
     </label>
     <button type="button" class="pager-btn" data-next aria-label="Sonraki sayfa" aria-keyshortcuts="ArrowRight"><svg class="px" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1h1v1h-1zM6 2h2v1h-2zM6 3h3v1h-3zM0 4h10v1h-10zM0 5h11v1h-11zM0 6h11v1h-11zM0 7h10v1h-10zM6 8h3v1h-3zM6 9h2v1h-2zM6 10h1v1h-1z"/></svg></button>
     <p class="sr" aria-live="polite" data-status></p>
@@ -128,7 +131,7 @@
       <div class="notes-figs notes-figs--1"><figure><img src="/assets/img/kralin-sozu-volley.webp" width="1200" height="675" alt="Boru öttürülünce okçular karanlığa ok yağdırıyor" loading="lazy" decoding="async"><figcaption class="fig">Boru öttürülünce okçular karanlığa ok yağdırıyor</figcaption></figure></div></div>
     <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Sayı 2 · Oyun</span><span class="page-no">4</span></footer>
   </section>
-  <section class="page page--duo sec--game page--right" id="under-the-counter-ve-pati-rotasi" data-page="5" role="group" aria-roledescription="sayfa" aria-label="Under the Counter, Pati Rotası, 5 / 8">
+  <section class="page page--duo sec--game page--right" id="under-the-counter-ve-lets-cook-a-mask" data-page="5" role="group" aria-roledescription="sayfa" aria-label="Under the Counter, Let's Cook a Mask, 5 / 8">
     <div class="page-inner">
       <article class="duo" id="under-the-counter" aria-labelledby="under-the-counter-h">
         <div class="rv-frame duo-frame"><div class="rv-art"><svg class="art" viewBox="0 0 320 200" role="img" aria-label="Dükkân tezgâhı, CD'ler ve şüphe göstergesi çizimi">
@@ -153,23 +156,6 @@
           
         </div>
       </article>
-      <article class="duo" id="pati-rotasi" aria-labelledby="pati-rotasi-h">
-        <div class="rv-frame duo-frame"><img src="/assets/img/pati-rotasi.webp" width="960" height="748" alt="Pati Rotası tanıtım ekranı ve iki telefon görüntüsü" style="object-position:0% 50%" loading="lazy" decoding="async"></div>
-        <div class="duo-text">
-          <h3 class="rv-title" id="pati-rotasi-h" translate="no" lang="tr">Pati Rotası</h3>
-          <p class="duo-meta">Mobil oyun, 2026</p>
-          <p class="rv-deck">Yürüyüşü teşvik eden mobil oyun. Sokak kedilerini fotoğraflayıp koleksiyon yapıyorsun, haritadaki sis yürüdükçe açılıyor, adımların barınaklar için mama puanına dönüşüyor.</p>
-          <div class="rv-body rv-body--nocap"><p><b class="runin">32 farklı kedi türü,</b> nadirlik seviyeleri ve mahalle albümleri var.</p><p>Adım sayar, seriler, günlük görevler ve rozetler ekledim.</p></div>
-          
-          <p class="duo-tech">Expo, React Native, Leaflet</p>
-          
-          <p class="rv-links"><a class="btn btn--solid" href="https://github.com/SalihYzts/pati-rotasi" target="_blank" rel="noopener">Kaynak kod<svg class="px px--ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 0h6v1h-6zM10 1h2v1h-2zM9 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/></svg><span class="sr">(yeni sekmede açılır)</span></a></p>
-        </div>
-      </article></div>
-    <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Sayı 2 · Oyun</span><span class="page-no">5</span></footer>
-  </section>
-  <section class="page page--duo sec--game page--left" id="lets-cook-a-mask-ve-the-rolling-pizz" data-page="6" role="group" aria-roledescription="sayfa" aria-label="Let's Cook a Mask, The Rolling Pizz, 6 / 8">
-    <div class="page-inner">
       <article class="duo" id="lets-cook-a-mask" aria-labelledby="lets-cook-a-mask-h">
         <div class="rv-frame duo-frame"><img class="is-contain" src="/assets/img/lets-cook-a-mask.webp" width="960" height="600" alt="Let's Cook a Mask logosu: tavada iki tiyatro maskesi" loading="lazy" decoding="async"></div>
         <div class="duo-text">
@@ -182,7 +168,11 @@
           
           <p class="rv-links"><a class="btn btn--solid" href="https://ew0ue.itch.io/lets-cook-a-mask" target="_blank" rel="noopener">itch.io'da oyna<svg class="px px--ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 0h6v1h-6zM10 1h2v1h-2zM9 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/></svg><span class="sr">(yeni sekmede açılır)</span></a><a class="btn" href="https://github.com/SalihYzts/GGJ-2026-BUG-Ne-Yapsak-Yahu" target="_blank" rel="noopener">Kaynak kod<svg class="px px--ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 0h6v1h-6zM10 1h2v1h-2zM9 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/></svg><span class="sr">(yeni sekmede açılır)</span></a></p>
         </div>
-      </article>
+      </article></div>
+    <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Sayı 2 · Oyun</span><span class="page-no">5</span></footer>
+  </section>
+  <section class="page page--duo sec--game page--left" id="the-rolling-pizz-ve-colorland" data-page="6" role="group" aria-roledescription="sayfa" aria-label="The Rolling Pizz, ColorLand, 6 / 8">
+    <div class="page-inner">
       <article class="duo" id="the-rolling-pizz" aria-labelledby="the-rolling-pizz-h">
         <div class="rv-frame duo-frame"><img src="/assets/img/the-rolling-pizz.webp" width="960" height="600" alt="The Rolling Pizz: renkli binalar arasında yuvarlanan pizza" loading="lazy" decoding="async"></div>
         <div class="duo-text">
@@ -195,6 +185,19 @@
           
           <p class="rv-links"><a class="btn btn--solid" href="https://tce81.itch.io/the-rolling-pizz" target="_blank" rel="noopener">itch.io'da oyna<svg class="px px--ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 0h6v1h-6zM10 1h2v1h-2zM9 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/></svg><span class="sr">(yeni sekmede açılır)</span></a></p>
         </div>
+      </article>
+      <article class="duo" id="colorland" aria-labelledby="colorland-h">
+        <div class="rv-frame duo-frame"><img src="/assets/img/colorland.webp" width="960" height="600" alt="ColorLand: gri taş bir odada kırmızı kapı" loading="lazy" decoding="async"></div>
+        <div class="duo-text">
+          <h3 class="rv-title rv-title--keep" id="colorland-h" translate="no" lang="en">ColorLand</h3>
+          <p class="duo-meta">Volpen, 1 hafta. İlk 3D projem</p>
+          <p class="rv-deck">Dünyanın renkleri çalınmış. İstasyonu keşfedip bulmacaları çözerek ışığı geri getiriyorsun.</p>
+          
+          
+          <p class="duo-tech">Unity, C#</p>
+          
+          <p class="rv-links"><a class="btn btn--solid" href="https://volpentr.itch.io/colorland" target="_blank" rel="noopener">itch.io'da oyna<svg class="px px--ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 0h6v1h-6zM10 1h2v1h-2zM9 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/></svg><span class="sr">(yeni sekmede açılır)</span></a></p>
+        </div>
       </article></div>
     <footer class="page-foot" aria-hidden="true"><span class="page-run"><span translate="no">YAZITAŞ</span> · Sayı 2 · Oyun</span><span class="page-no">6</span></footer>
   </section>
@@ -202,16 +205,6 @@
     <div class="page-inner">
       <h2 class="briefs-title">Kısa kısa: jam ve ekip oyunları</h2>
       <ul class="brief-list brief-list--four">
-        <li class="brief" id="colorland">
-          <div class="brief-frame"><img src="/assets/img/colorland.webp" width="960" height="600" alt="ColorLand: gri taş bir odada kırmızı kapı" loading="lazy" decoding="async"></div>
-          <div class="brief-text">
-            <h3 class="brief-title brief-title--keep" translate="no" lang="en">ColorLand</h3>
-            
-            <p class="brief-meta">Volpen, 1 hafta. İlk 3D projem</p>
-            <p class="brief-pitch">Dünyanın renkleri çalınmış. İstasyonu keşfedip bulmacaları çözerek ışığı geri getiriyorsun.</p>
-            <p class="brief-links"><a href="https://volpentr.itch.io/colorland" target="_blank" rel="noopener">itch.io'da oyna<svg class="px px--ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 0h6v1h-6zM10 1h2v1h-2zM9 2h1v1h-1zM11 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM7 4h1v1h-1zM11 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/></svg><span class="sr">(yeni sekmede açılır)</span></a></p>
-          </div>
-        </li>
         <li class="brief" id="uckkenici">
           <div class="brief-frame"><img src="/assets/img/uckkenici.webp" width="960" height="600" alt="ÜçKKeNİci: açıları verilen bir üçgen ve dört cevap seçeneği" loading="lazy" decoding="async"></div>
           <div class="brief-text">

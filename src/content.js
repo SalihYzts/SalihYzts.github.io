@@ -14,7 +14,6 @@ const links = {
   volpen: "https://salihyzts.github.io/VolpenWeb/",
   rollingPizz: "https://tce81.itch.io/the-rolling-pizz",
   nerobot: "https://github.com/SalihYzts/NeRoBoT",
-  pati: "https://github.com/SalihYzts/pati-rotasi",
   gdd: "https://github.com/SalihYzts/gdd-creator",
   turkos: "https://github.com/SalihYzts/TurkOS",
 };
@@ -180,7 +179,6 @@ const coverLines = [
 
 // Görev günlüğü, en yeni üstte. status: active | done | locked
 // { status: "locked" } yazılırsa içeriği gizli bir "yakında" kaydı çıkar.
-// Kafe Finans reposu gizli: bağlantı verme.
 const quests = [
   {
     status: "active", title: { tr: "Yazılım ve otomasyon danışmanı (serbest)", en: "Software & automation consultant (freelance)" },
@@ -189,12 +187,10 @@ const quests = [
       tr: [
         "Truva Teknoloji ile ortak bir arabirim: QR menü ve garson uygulamasından gelen siparişler birkaç saniyede kasadaki Akınsoft Wolvox'a işleniyor (Go, ~3.600 satır, tek Windows servisi)",
         "Aynı siparişin iki kez yazılmasını engelleyen iş kaydı; kesintiden sonra kendiliğinden toparlanma",
-        "Kafe Finans: ciroyu POS gün sonuyla karşılaştıran gelir-gider uygulaması (Electron, React, SQLite)",
       ],
       en: [
         "An integration built with Truva Teknoloji: orders from the QR menu and waiter app reach Akınsoft Wolvox at the register within seconds (Go, ~3,600 lines, one Windows service)",
         "A job log that stops any order from being written twice; recovers by itself after outages",
-        "Kafe Finans: an income and expense app that checks revenue against POS end-of-day totals (Electron, React, SQLite)",
       ],
     },
   },
@@ -270,7 +266,7 @@ const skills = [
   { branch: { tr: "Oyun", en: "Games" }, items: ["Unity 6", "URP", "NavMesh", "Input System", "Unreal (Blueprint)", "Ren'Py"], used: "Kralın Sözü, Under the Counter, RaiPy" },
   { branch: { tr: "Web ve backend", en: "Web & backend" }, items: ["React 19", "Next.js", "Vite", "Tailwind", "TanStack Query", "Zod", "Node.js", "FastAPI", "SQLAlchemy", "WebSocket", "JWT", "OAuth 2.0"], used: "Myriadex, Parsel" },
   { branch: { tr: "Veri ve bulut", en: "Data & cloud" }, items: ["Supabase", "PostgreSQL", "SQLite", "Cloudflare Workers", "Docker", "GitHub Actions", "Render"], used: "Myriadex, Oyun Vitrini, Görevler" },
-  { branch: { tr: "Masaüstü ve mobil", en: "Desktop & mobile" }, items: ["Electron", "Tauri v2", "Expo", "React Native", "Capacitor", "PWA"], used: "NeRoBoT, RaiPy, Pati Rotası, Kafe Finans" },
+  { branch: { tr: "Masaüstü ve mobil", en: "Desktop & mobile" }, items: ["Electron", "Tauri v2", "Expo", "React Native", "Capacitor", "PWA"], used: "NeRoBoT, RaiPy" },
   { branch: { tr: "Yapay zekâ", en: "AI" }, items: ["LLM entegrasyonu|LLM integration", "Claude API", "Ollama", "diffusers", "ComfyUI", "faster-whisper", "Piper TTS"], used: "NeRoBoT, RaiPy, Parsel" },
   { branch: { tr: "Test ve araçlar", en: "Testing & tools" }, items: ["Vitest", "pytest", "Playwright", "Git", "Linux", "ffmpeg"], used: "RaiPy, Kralın Sözü, Parsel" },
   { branch: { tr: "Tasarım", en: "Design" }, items: ["Photoshop", "Affinity", "VRoid Studio", "SolidWorks", "Arduino"], used: { tr: "Troia Game Jam, manga fansub", en: "Troia Game Jam, manga fansub" } },
@@ -329,8 +325,8 @@ const issues = [
     meta: {
       title: { tr: "Salih Yazıtaş · Oyun: Kralın Sözü ve diğer oyunlar", en: "Salih Yazıtaş · Games: Kralın Sözü and more" },
       description: {
-        tr: "Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, Pati Rotası, jam oyunları ve Volpen'in oyunları.",
-        en: "Games by Salih Yazıtaş: the HUD-less guard game Kralın Sözü, Under the Counter (lead programmer), Pati Rotası, jam games and Volpen's games.",
+        tr: "Salih Yazıtaş'ın oyunları: arayüzsüz nöbet oyunu Kralın Sözü, baş programcısı olduğu Under the Counter, jam oyunları ve Volpen'in oyunları.",
+        en: "Games by Salih Yazıtaş: the HUD-less guard game Kralın Sözü, Under the Counter (lead programmer), jam games and Volpen's games.",
       },
     },
     cover: {
@@ -357,7 +353,7 @@ const issues = [
         ],
       },
       numbers: [
-        { v: "9", k: { tr: "oyun projesi", en: "game projects" } },
+        { v: "8", k: { tr: "oyun projesi", en: "game projects" } },
         { v: "3", k: { tr: "jam: GGJ, Yıldız, Troia", en: "jams: GGJ, Yıldız, Troia" } },
         { v: "88", k: { tr: "script, Under the Counter", en: "scripts, Under the Counter" } },
         { v: "21", k: { tr: "kulüp oyunu, Oyun Vitrini", en: "club games, Oyun Vitrini" } },
@@ -399,7 +395,7 @@ const issues = [
         ],
       },
       numbers: [
-        { v: "12", k: { tr: "yazılım projesi", en: "software projects" } },
+        { v: "11", k: { tr: "yazılım projesi", en: "software projects" } },
         { v: "19", k: { tr: "dilde yayında", en: "languages live" } },
         { v: "103", k: { tr: "test, Parsel backend", en: "tests, Parsel backend" } },
         { v: "7", k: { tr: "GitHub yıldızı, NeRoBoT", en: "GitHub stars, NeRoBoT" } },
@@ -416,14 +412,14 @@ const work = [
     bullets: {
       tr: [
         "Truva Teknoloji ile QR menü ve garson uygulamasından gelen siparişleri birkaç saniyede kasadaki Akınsoft'a işleyen bir Windows servisi yazdım (Go, ~3.600 satır).",
-        "Aynı siparişin iki kez yazılmasını engelleyen bir iş kaydı kurdum; kafenin gelir-gider uygulaması Kafe Finans'ı geliştirdim.",
+        "Aynı siparişin iki kez yazılmasını engelleyen bir iş kaydı kurdum; servis internet kesilince kendiliğinden toparlanıyor.",
       ],
       en: [
         "With Truva Teknoloji, I wrote a Windows service that moves orders from the QR menu and waiter app into Akınsoft at the register within seconds (Go, ~3,600 lines).",
-        "I built a job log that stops any order being written twice, and the cafe's income and expense app, Kafe Finans.",
+        "I built a job log that stops any order being written twice; the service recovers by itself after an outage.",
       ],
     },
-    link: { issue: "yazilim", id: "kafe-finans" },
+    link: { issue: "yazilim", id: "truva-arabirimi" },
   },
   {
     title: { tr: "Yazılım geliştirme stajyeri", en: "Software development intern" }, org: "Stoneograph", date: { tr: "Ağustos 2026", en: "Aug 2026" },

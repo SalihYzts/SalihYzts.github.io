@@ -956,3 +956,6 @@ html[data-issue="yazilim"] { --issue: var(--blue); }
 
 /* Yerleşimi kod kurar: kod inene kadar sayfalar ezik görünmesin. İnmezse (onerror) akış görünümüne dönülür. */
 .reader:not([data-view]) .world { visibility: hidden; }
+/* Girişin içine gömülüyken: dil ve tema girişte, telefonda dikey kaydırma girişe geçer */
+.embed .topbar .tools { display: none; }
+.embed .page { overscroll-behavior: auto !important; }
