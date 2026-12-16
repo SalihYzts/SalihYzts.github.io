@@ -20,7 +20,7 @@ Bu komut girişi (`index.html`, `en/index.html`; şablonu [src/home.js](src/home
 python3 -m http.server 8765
 ```
 
-CV dosyaları `cv/` klasöründe; kaynağı `~/Root/cv/` (orada yeniden üretilince buraya kopyala).
+CV dosyaları `cv/` klasöründe; kaynağı `~/Root/cv/`. Siteye telefonsuz, tek sayfalık sürüm konur: `~/Root/cv/site/Salih_Yazitas_CV_Kisa_TR.pdf` ve `_EN.pdf` (buraya `Salih_Yazitas_CV_TR.pdf` ve `_EN.pdf` adıyla kopyala).
 
 ## Proje paneli (yalnızca yerelde)
 

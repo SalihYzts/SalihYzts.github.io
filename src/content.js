@@ -10,7 +10,7 @@ const links = {
   itch: "https://salihyzts.itch.io",
   kralinItch: "https://salihyzts.itch.io/kralin-sozu",
   kralinRepo: "https://github.com/SalihYzts/kralin-sozu",
-  mel: "https://liste-programi.yazitassalih0.workers.dev/",
+  mel: "https://myriadex.app/",
   volpen: "https://salihyzts.github.io/VolpenWeb/",
   rollingPizz: "https://tce81.itch.io/the-rolling-pizz",
   nerobot: "https://github.com/SalihYzts/NeRoBoT",
@@ -146,7 +146,7 @@ const ui = {
     {
       id: "cv", cv: true,
       title: { tr: "CV hediye", en: "CV inside" }, line: { tr: "Bu sayıyla birlikte: Salih Yazıtaş'ın CV'si, Türkçe ve İngilizce.", en: "Free with this issue: Salih Yazıtaş's CV, in Turkish and English." },
-      small: { tr: "PDF, iki sayfa", en: "PDF" },
+      small: { tr: "PDF, tek sayfa", en: "PDF" },
       cta: { tr: "CV'yi indir", en: "Download the CV" },
     },
   ],
